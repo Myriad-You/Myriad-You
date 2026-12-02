@@ -19,7 +19,8 @@ export default {
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        // 不放 ui-monospace：Windows 版 Chrome 会把它映射成语言默认等宽字体（中文为新宋体）
+        mono: ['Cascadia Mono', 'Consolas', 'Menlo', 'Liberation Mono', 'monospace'],
       },
       screens: {
         xs: '375px',

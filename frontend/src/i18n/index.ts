@@ -3,7 +3,7 @@
  * 支持中文、英文和日文，默认根据用户浏览器语言设置
  */
 
-import type { DeploymentGuideContent } from '../content/deployment'
+import type { SiteTranslations } from './site/types'
 
 export type Locale = 'zh-CN' | 'en-US' | 'ja-JP'
 
@@ -3915,85 +3915,8 @@ export interface TranslationKeys {
     settingsDesc: string
   }
 
-  // 官网站点内容(静态官网版,content/site.ts 的文案真相源)
-  site: {
-    slogan: string
-    description: string
-    homeTitle: string
-    homeUserName: string
-    homeUserBio: string
-    copyright: string
-    intro: {
-      title: string
-      summary: string
-      p1: string
-      p2: string
-      l1: string
-      l2: string
-      l3: string
-      l4: string
-    }
-    features: {
-      title: string
-      summary: string
-      p1: string
-      l1: string
-      l2: string
-      l3: string
-      l4: string
-      l5: string
-      l6: string
-    }
-    preview: {
-      title: string
-      summary: string
-      p1: string
-      p2: string
-      l1: string
-      l2: string
-      l3: string
-      l4: string
-    }
-    download: {
-      guide: DeploymentGuideContent
-      title: string
-      summary: string
-      p1: string
-      l1: string
-      l2: string
-      l3: string
-      l4: string
-      linkRepo: string
-    }
-    techStack: {
-      title: string
-      summary: string
-      p1: string
-      l1: string
-      l2: string
-      l3: string
-      l4: string
-      l5: string
-      l6: string
-    }
-    about: {
-      title: string
-      summary: string
-      p1: string
-      p2: string
-      linkRepo: string
-    }
-    configGenerator: {
-      title: string
-      summary: string
-      p1: string
-      loading: string
-      loadError: string
-      retry: string
-      source: string
-      loadedVersion: string
-    }
-  }
+  // 官网站点内容（见 ./site）
+  site: SiteTranslations
 }
 
 // 获取默认语言

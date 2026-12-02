@@ -23,7 +23,7 @@
  * {isCompact && <CompactContent />}
  */
 
-import type { WidgetSize } from '../components/WidgetGrid'
+import type { WidgetSize } from '../components/widgets/types'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { getCachedSize } from './animation'
 import { useHomeResizeObserver } from './animation/pages/home'

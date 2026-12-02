@@ -7,11 +7,22 @@ import { Font } from 'astro:assets'
 import NoScriptFallback from '@components/NoScriptFallback.astro'
 import PageLoader from '@components/PageLoader.astro'
 import App from '../App'
+import { projectLinks } from '../content/landing'
 import { getSiteMeta } from '../content/site'
 import { zhCN } from '../i18n/zh-CN'
 import '../styles/tailwind.css'
 
 const { title, description } = getSiteMeta(zhCN)
+const site = zhCN.site
+const noscriptFeatures = Object.values(site.showcase.items).map(
+  (item) => `${item.title}：${item.summary}`,
+)
+const noscriptLinks = [
+  { label: 'GitHub', href: projectLinks.repo },
+  { label: site.community.docs, href: projectLinks.docs },
+  { label: site.community.quickstart, href: projectLinks.quickstart },
+  { label: site.footer.releases, href: projectLinks.releases },
+]
 ---
 
 <!doctype html>
@@ -27,6 +38,13 @@ const { title, description } = getSiteMeta(zhCN)
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Myriad" />
     <title>{title}</title>
+
+    <!-- 分享卡片（Discord / Telegram / X 等抓取器读取） -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Myriad" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
 
     <!-- 安全策略 -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -122,7 +140,12 @@ const { title, description } = getSiteMeta(zhCN)
   <body class="antialiased">
     <!-- 页面加载器 -->
     <PageLoader />
-    <NoScriptFallback description={description} />
+    <NoScriptFallback
+      title={site.hero.title}
+      description={description}
+      features={noscriptFeatures}
+      links={noscriptLinks}
+    />
 
     <!-- React 应用容器 - 初始隐藏，等待完全加载后显示 -->
     <div id="app-root">

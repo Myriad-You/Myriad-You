@@ -4,14 +4,14 @@
  */
 
 import type { LucideIcon } from 'lucide-react'
-import type { WidgetComponentProps } from '../WidgetGrid'
+import type { WidgetComponentProps } from './types'
 import {
   AnimatePresenceShim as AnimatePresence,
   motionShim as motion,
 } from '@lib/motionShim'
 
 import { memo, useCallback, useEffect, useMemo, useState } from 'react'
-import { getSections } from '../../content/site'
+import { NAV_SECTION_ICONS, NAV_SECTIONS } from '../../content/landing'
 import { useI18n } from '../../contexts/I18nContext'
 import {
   useHomeVisibilityInterval,
@@ -19,7 +19,7 @@ import {
 } from '../../hooks/animation'
 import { useAnimationLevel } from '../../hooks/useAnimationLevel'
 import { useWidgetSize } from '../../hooks/useWidgetSize'
-import { requestOpenSection } from '../../utils/sectionEvents'
+import { scrollToSection } from '../landing/scroll'
 import { ClampText, FitText } from './shared/FitText'
 import { GlowBackground } from './shared/GlowBackground'
 import { WidgetShell } from './shared/WidgetShell'
@@ -34,9 +34,6 @@ interface NavigationGuide {
 }
 
 const WELCOME_ICON_ASSET = '/icons/widgets/welcome.webp'
-
-/** 引导卡轮播的板块(顺序即轮播顺序;与首页可见板块卡保持一致) */
-const GUIDE_SECTION_IDS = ['features', 'intro', 'download', 'config-generator', 'about']
 
 export const WelcomeWidget = memo(
   ({ config, isEditMode, isPreview }: WidgetComponentProps) => {
@@ -61,21 +58,19 @@ export const WelcomeWidget = memo(
     const [currentGuideIndex, setCurrentGuideIndex] = useState(0)
     const [greeting, setGreeting] = useState('')
 
-    // Navigation guides - 来自静态官网板块(content/site.ts,文案经 i18n 解析)
+    // 引导卡轮播：落地页的导航板块（content/landing.ts，文案经 i18n 解析），点击滚动过去
     const navigationGuides = useMemo<NavigationGuide[]>(
-      () => {
-        const sections = getSections(t)
-        return GUIDE_SECTION_IDS.map((id) => {
-          const section = sections.find((s) => s.id === id) ?? sections[0]
+      () =>
+        NAV_SECTIONS.map((id) => {
+          const heading = t.site[id]
           return {
-            title: section.title,
-            description: section.summary,
-            features: section.detail.list?.slice(0, 1) ?? [],
-            sectionId: section.id,
-            icon: section.icon,
+            title: heading.kicker,
+            description: heading.title,
+            features: [heading.lead],
+            sectionId: id,
+            icon: NAV_SECTION_ICONS[id],
           }
-        })
-      },
+        }),
       [t],
     )
 
@@ -110,7 +105,7 @@ export const WelcomeWidget = memo(
 
     const handleGuideClick = useCallback(() => {
       if (!isEditMode && currentGuide) {
-        requestOpenSection(currentGuide.sectionId)
+        scrollToSection(currentGuide.sectionId)
       }
     }, [isEditMode, currentGuide])
 

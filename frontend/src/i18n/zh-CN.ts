@@ -3,7 +3,7 @@
  */
 
 import type { TranslationKeys } from './index'
-import { zhDeploymentGuide } from './deployment/zh-CN'
+import { zhSite } from './site/zh-CN'
 
 export const zhCN: TranslationKeys = {
   // 通用
@@ -4084,84 +4084,6 @@ export const zhCN: TranslationKeys = {
     settingsDesc: '控制每个来源和具体事件是否通知，以及通知的展示方式',
   },
 
-  // 官网站点内容
-  site: {
-    slogan: '万千光芒，汇于一处。',
-    description:
-      'Myriad 是一个自托管的个人数字生活展示入口，用于聚合、整理和展示来自多个平台的个人数据。',
-    homeTitle: 'Myriad',
-    homeUserName: 'Myriad',
-    homeUserBio: '万千光芒，汇于一处。',
-    copyright: '© {year} Myriad',
-    intro: {
-      title: '产品介绍',
-      summary: '自托管的个人数字生活展示入口,把你的数据聚合一处。',
-      p1: 'Myriad 是一个自托管(Self-hosted)的个人数字生活展示入口。它把分散在各个平台上的个人数据——音乐、游戏、阅读、社交动态——聚合、整理并以统一的视觉风格展示出来。',
-      p2: '数据存在你自己的服务器上,和角色的对话会发给你配置的模型服务商处理。',
-      l1: '数据自托管,隐私自主可控',
-      l2: '多平台数据聚合展示',
-      l3: '可自定义的仪表盘布局',
-      l4: '明暗双主题 + 壁纸取色联动',
-    },
-    features: {
-      title: '核心特性',
-      summary: '小组件仪表盘、主题引擎、动效系统,一站集齐。',
-      p1: 'Myriad 以「小组件」为核心组织方式,每个小组件负责展示一类数据,你可以自由组合、拖拽排布,打造属于自己的个人主页。',
-      l1: '可编辑小组件网格:拖拽布局,所见即所得',
-      l2: '表面主题引擎:玻璃 / 纯色 / 轻盈 / 描边多种质感',
-      l3: '壁纸主色提取,全站色彩自动联动',
-      l4: '分级动效系统:按设备性能自动调节',
-      l5: '明暗 / 跟随系统三种主题模式',
-      l6: '移动端完整适配',
-    },
-    preview: {
-      title: '界面预览',
-      summary: '毛玻璃质感、壁纸联动取色,所见即所得。',
-      p1: 'Myriad 的界面以壁纸为视觉基底:全站主色从壁纸中提取,卡片、导航、按钮的颜色随之联动,每一张壁纸都能生成一套独特的主题。',
-      p2: '玻璃拟态(Glassmorphism)卡片悬浮于壁纸之上,配合细腻的入场动效,兼顾美感与性能。',
-      l1: '壁纸取色,全站色彩联动',
-      l2: '玻璃拟态卡片设计',
-      l3: '精致的明暗双主题',
-      l4: '性能自适应的动效分级',
-    },
-    download: {
-      guide: zhDeploymentGuide,
-      title: '安装部署教程',
-      summary: '从安装部署器到首次初始化,也包含旧站升级与备份。',
-      p1: '使用 Docker 与安装部署器部署 Myriad,按教程完成配置、上线和维护。',
-      l1: '准备 Docker 主机、域名与部署目录',
-      l2: '生成配置并按 DEPLOY.md 部署',
-      l3: '用安装暗号创建站长账号',
-      l4: '设置 HTTPS,准备升级与整站备份',
-      linkRepo: 'GitHub 仓库',
-    },
-    techStack: {
-      title: '技术栈',
-      summary: 'Astro + React + Tailwind CSS,现代化的前端组合。',
-      p1: 'Myriad 前端基于现代化的技术栈构建,兼顾开发效率与运行时性能。',
-      l1: 'Astro 7 —— 静态站点外壳与构建',
-      l2: 'React 19 —— 交互式 UI',
-      l3: 'Tailwind CSS 4 —— 原子化样式',
-      l4: 'TypeScript —— 全量类型安全',
-      l5: 'Motion —— 声明式动效',
-      l6: 'pnpm + Vite —— 极速工程化',
-    },
-    about: {
-      title: '关于我们',
-      summary: '一个热爱数字生活与开源文化的小团队。',
-      p1: 'Myriad 由一群热爱数字生活与开源文化的开发者维护。我们相信个人数据应该掌握在用户自己手中,也相信好看的界面和实用的功能可以兼得。',
-      p2: '项目以开源形式发布,欢迎提交 Issue、PR,或只是来聊聊你的想法。',
-      linkRepo: 'GitHub 仓库',
-    },
-    configGenerator: {
-      title: 'Myriad 安装部署器',
-      summary: '为新站生成配置,或导入旧编排核对升级。',
-      p1: '选择部署平台、域名、数据库和资源,生成 Compose、环境变量与部署说明；已有站点可先导入旧配置进行兼容性检查。',
-      loading: '正在从官方商店加载最新部署器…',
-      loadError: '无法加载官方部署器。请检查到 GitHub 的网络连接后重试，或查看官方说明。',
-      retry: '重新加载',
-      source: '官方源码与说明',
-      loadedVersion: '官方部署器 {version} · {revision}',
-    },
-  },
+  // 官网站点内容（见 ./site）
+  site: zhSite,
 }

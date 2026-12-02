@@ -22,6 +22,8 @@ import './styles/utility.css'
 import './styles/modals.css'
 import './styles/overrides.css'
 import './styles/performance.css'
+// 落地页样式放在最后：与 theme.css 同优先级的规则需要排在它之后
+import './components/landing/landing.css'
 
 function SiteMetadata() {
   const { t } = useI18n()

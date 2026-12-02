@@ -1,9 +1,20 @@
 ---
-interface Props {
-  description: string
+/**
+ * 无 JavaScript 时的静态内容（也是不执行脚本的抓取器能读到的正文）
+ */
+interface Link {
+  label: string
+  href: string
 }
 
-const { description } = Astro.props
+interface Props {
+  title: string
+  description: string
+  features: string[]
+  links: Link[]
+}
+
+const { title, description, features, links } = Astro.props
 ---
 
 <noscript>
@@ -18,8 +29,21 @@ const { description } = Astro.props
   <main
     style="max-width: 42rem; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; line-height: 1.7;"
   >
-    <h1>Myriad</h1>
+    <h1>Myriad · {title}</h1>
     <p>{description}</p>
-    <p>请启用 JavaScript 以加载完整的交互式个人主页。</p>
+    <ul>
+      {features.map((feature) => <li>{feature}</li>)}
+    </ul>
+    <p>
+      {
+        links.map((link, index) => (
+          <>
+            {index > 0 && ' · '}
+            <a href={link.href}>{link.label}</a>
+          </>
+        ))
+      }
+    </p>
+    <p>请启用 JavaScript 以加载完整的交互式官网。</p>
   </main>
 </noscript>

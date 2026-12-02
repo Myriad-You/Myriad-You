@@ -4,7 +4,7 @@
  * 目标日期默认来自 content/site.ts 的 releaseConfig，可被小组件 config 覆盖
  */
 
-import type { WidgetComponentProps } from '../WidgetGrid'
+import type { WidgetComponentProps } from './types'
 import { FaRocket } from '@lib/icons'
 
 import { motionShim as motion } from '@lib/motionShim'

@@ -1,13 +1,13 @@
 /**
  * React 版主布局组件(静态官网版)
- * 包含全局控制栏(语言/主题)、壁纸背景层、表面主题应用器、站点页脚。
- * 无后端健康检查、无设置弹窗单例、无导航岛。
+ * 包含全局控制栏(语言/主题)、壁纸背景层、表面主题应用器。
+ * 页头导航、正文与页脚由落地页（views/Home）自己渲染。
+ * 无后端健康检查、无设置弹窗单例。
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import GlobalControlPanel from '../components/GlobalControlPanel'
-import { SiteFooter } from '../components/SiteFooter'
 import { SurfaceThemeApplier } from '../components/SurfaceThemeApplier'
 import { ToastContainer } from '../components/ToastContainer'
 
@@ -191,7 +191,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       </div>
 
       {/* 背景层叠（勿给 #wallpaper 设 z-index，否则会盖住涟漪 canvas 与 #bg-gradient 底部遮罩）：
-          呼吸占位 → 壁纸 → 涟漪(JS insert) → 底部渐变遮罩 → 网格
+          呼吸占位 → 壁纸 → 涟漪(JS insert) → 底部渐变遮罩 → 滚动柔纱 → 网格
           wallpaper-awaiting 仅由 useWallpaper JS 切换，不要写死在 className（避免 re-render 盖掉） */}
       <div
         id="bg-container"
@@ -211,6 +211,8 @@ export function AppLayout({ children }: AppLayoutProps) {
           id="bg-gradient"
           className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-b from-transparent from-35% via-white/40 via-55% to-white/90 to-85% transition-opacity duration-500 ease-out"
         ></div>
+        {/* 滚出首屏后罩在壁纸上的柔纱，opacity 由落地页按滚动位置写入（见 landing/hooks.ts） */}
+        <div id="bg-veil" aria-hidden="true"></div>
         {!isExlight(anim) && (
           <div className="pointer-events-none absolute inset-0 z-[3] bg-grid-pattern opacity-[0.02]"></div>
         )}
@@ -219,11 +221,8 @@ export function AppLayout({ children }: AppLayoutProps) {
       {/* 全局 Toast 通知 */}
       <ToastContainer />
 
-      {/* 主内容区域 */}
-      <main className="relative z-10">{children}</main>
-
-      {/* 站点底部信息(单页官网,始终按首页模式渲染) */}
-      <SiteFooter isHomePage />
+      {/* 页面内容（落地页自带 header / main / footer 地标） */}
+      <div className="relative z-10">{children}</div>
     </>
   )
 }
