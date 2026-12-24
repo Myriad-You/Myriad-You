@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createContext, Script } from 'node:vm'
+import { queryImageRegistry } from '../src/services/imageRegistry.ts'
 import { loadRemoteGenerator } from '../src/services/remoteGenerator.ts'
 import { createGeneratorDocument } from '../src/tapp-runtime/bootstrap.ts'
 
@@ -327,7 +328,7 @@ await test('srcdoc CSP denies ambient resources and permits only the public quer
     assert.equal(directives[name], "'none'", `${name} must remain disabled`)
   }
   assert.equal(directives['img-src'], 'data: blob:')
-  assert.equal(directives['connect-src'], 'https://api.github.com/repos/Myriad-You/Myriad/releases https://hub.docker.com/v2/repositories/somekawahitomi/')
+  assert.equal(directives['connect-src'], 'https://api.github.com/repos/Myriad-You/Myriad/releases')
   assert.match(directives['script-src'], /^'nonce-[a-f0-9]{36}' 'unsafe-eval'$/)
   assert.ok(!content.includes('https://raw.githubusercontent.com'), 'Remote scripts may only arrive as the verified payload')
 })
@@ -359,23 +360,70 @@ await test('runtime rejects arbitrary fetches, repositories, tags, and extra que
     ['githubReleases', { token: 'unused' }],
     ['dockerHubTags', { repo: 'other-repository' }],
     ['dockerHubTags', { repo: 'myriad-backend', tag: 'v0.6.1' }],
-    ['dockerHubTag', { repo: 'myriad-backend', tag: '../private' }],
-    ['dockerHubTag', { repo: 'myriad-backend', tag: 'v0.6.1', host: 'example.com' }],
+    ['dockerHubTag', { repo: 'myriad-backend', tag: 'v0.6.1' }],
+    ['dockerHubTag', { repo: 'myriad-updater', tag: '../private' }],
+    ['dockerHubTag', { repo: 'myriad-updater', tag: 'v0.6.1', host: 'example.com' }],
   ]) {
     await assert.rejects(api(name, params), /PUBLIC_QUERY_NOT_ALLOWED/)
   }
   await assert.rejects(state.window.fetch('https://example.com'), /PUBLIC_QUERY_NOT_ALLOWED/)
   assert.throws(() => state.window.WebSocket('wss://example.com'), /PUBLIC_QUERY_NOT_ALLOWED/)
   assert.equal(calls.length, 0)
+  assert.equal(state.messages.filter(message => message.type === 'query').length, 0)
   await api('githubReleases')
-  await api('dockerHubTags', { repo: 'myriad-backend' })
-  await api('dockerHubTag', { repo: 'myriad-proxy', tag: 'v0.6.1' })
-  assert.deepEqual(calls.map(call => call.url), [
-    'https://api.github.com/repos/Myriad-You/Myriad/releases?per_page=20',
-    'https://hub.docker.com/v2/repositories/somekawahitomi/myriad-backend/tags?page_size=100&ordering=-last_updated',
-    'https://hub.docker.com/v2/repositories/somekawahitomi/myriad-proxy/tags/v0.6.1',
-  ])
+  assert.deepEqual(calls.map(call => call.url), ['https://api.github.com/repos/Myriad-You/Myriad/releases?per_page=20'])
   assert.ok(calls.every(call => call.options.method === 'GET' && call.options.credentials === 'omit' && call.options.redirect === 'error' && call.options.referrerPolicy === 'no-referrer'))
+})
+
+await test('image lookups go through the host page, which Docker Hub cannot block, and never touch the network inside the frame', async () => {
+  const state = harness(runtimeBundle(), async () => assert.fail('The frame must not fetch Docker Hub'))
+  const parent = state.window.parent
+  const reply = data => ({ channel: 'myriad-generator-runtime', type: 'query-result', ...data })
+  const tags = state.window.Tapp.api('dockerHubTags', { repo: 'myriad-backend' })
+  const digest = state.window.Tapp.api('dockerHubTag', { repo: 'myriad-updater', tag: 'v0.9.0' })
+  const queries = state.messages.filter(message => message.type === 'query').map(message => ({ ...message }))
+  assert.deepEqual(queries, [
+    { channel: 'myriad-generator-runtime', type: 'query', id: 1, name: 'dockerHubTags', repo: 'myriad-backend', tag: undefined },
+    { channel: 'myriad-generator-runtime', type: 'query', id: 2, name: 'dockerHubTag', repo: 'myriad-updater', tag: 'v0.9.0' },
+  ])
+  state.dispatch('message', { source: {}, data: reply({ id: 1, ok: true, data: 'forged' }) })
+  state.dispatch('message', { source: parent, data: reply({ id: 2, ok: false }) })
+  state.dispatch('message', { source: parent, data: reply({ id: 1, ok: true, data: { results: [] } }) })
+  assert.deepEqual({ ...await tags }, { results: [] })
+  await assert.rejects(digest, /PUBLIC_QUERY_FAILED/)
+  const pending = assert.rejects(state.window.Tapp.api('dockerHubTags', { repo: 'myriad-proxy' }), /PUBLIC_QUERY_FAILED/)
+  state.dispatch('pagehide')
+  await pending
+})
+
+await test('the host page only performs the two fixed lookups on its own origin', async () => {
+  const calls = []
+  const original = globalThis.fetch
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url, options })
+    return url.includes('v9.9.9') ? new Response('{}', { status: 502 }) : new Response('{"results":[]}')
+  }
+  try {
+    const { signal } = new AbortController()
+    for (const [name, params] of [
+      ['githubReleases', {}],
+      ['dockerHubTags', { repo: '../github-meta' }],
+      ['dockerHubTag', { repo: 'myriad-backend', tag: 'v0.9.0' }],
+      ['dockerHubTag', { repo: 'myriad-updater', tag: 'v1&x=1' }],
+    ]) {
+      await assert.rejects(queryImageRegistry(name, params, signal), /PUBLIC_QUERY_NOT_ALLOWED/)
+    }
+    assert.equal(calls.length, 0)
+    await queryImageRegistry('dockerHubTags', { repo: 'myriad-backend' }, signal)
+    await queryImageRegistry('dockerHubTag', { repo: 'myriad-updater', tag: 'v0.9.0' }, signal)
+    await assert.rejects(queryImageRegistry('dockerHubTag', { repo: 'myriad-updater', tag: 'v9.9.9' }, signal), /PUBLIC_QUERY_FAILED/)
+    assert.deepEqual(calls.map(call => call.url), [
+      '/api/image-tags?repo=myriad-backend', '/api/updater-digest?tag=v0.9.0', '/api/updater-digest?tag=v9.9.9',
+    ])
+    assert.ok(calls.every(call => call.options.credentials === 'omit' && call.options.redirect === 'error'))
+  } finally {
+    globalThis.fetch = original
+  }
 })
 
 await test('runtime pagehide aborts pending requests, revokes downloads, and disposes handlers exactly once', async () => {

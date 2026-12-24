@@ -5,9 +5,6 @@ export const zhSite: SiteTranslations = {
   slogan: '万千光芒，汇于一处。',
   description:
     'Myriad 是自托管的个人主页：把你在各个平台留下的足迹收进一个站点，再配一位全站一份的角色——她有自己的 2.5D 形象，陪来访的人聊天，也替你做事。',
-  homeTitle: 'Myriad',
-  homeUserName: 'Myriad',
-  homeUserBio: '万千光芒，汇于一处。',
   copyright: '© {year} Myriad',
 
   nav: {
@@ -20,38 +17,37 @@ export const zhSite: SiteTranslations = {
     menu: '打开菜单',
     closeMenu: '关闭菜单',
     backToTop: '回到顶部',
-    github: 'GitHub',
     stars: 'GitHub 上有 {count} 个 Star',
     skipToContent: '跳到正文',
   },
 
   hero: {
-    badge: '自托管的个人主页',
     title: '让每一个你，被看见',
-    lead: '把你在各个平台留下的足迹收进一个站点，再配一位全站一份的角色：她有自己的 2.5D 形象，陪来访的人聊天，也替你做事。',
+    lead: 'Myriad 是放在你自己服务器上的个人主页。它收下你在各个平台的足迹，还住着一个她：陪来访的人聊天，也替你做事。',
+    figureAlt: 'Arael：粉紫色短发、穿水手领的少女',
+    // 她身后那面小组件墙的演示内容，均为虚构
+    widgets: {
+      greeting: '早上好',
+      date: '10月23日星期五',
+      weather: '晴',
+      city: '横滨',
+      animeFirst: '星落之港',
+      animeSecond: '夜灯之街',
+      repo: '给静态站用的灯笼主题',
+      recent: '最近活动',
+      played: '游玩时长 +2 小时 0 分钟',
+      added: '新增 纸飞机与夏天',
+      friend: '小行星书房',
+      friendNote: '读书与随笔',
+      devLevel: '活跃开发者',
+      commits: '提交',
+      repos: '仓库',
+    },
     primaryCta: '开始部署',
     secondaryCta: '在 GitHub 上查看',
-    persona: {
-      name: 'Arael',
-      role: '全站一份的角色',
-      lines: [
-        '你好，我是 Arael。',
-        '我住在每一个 Myriad 站点里，陪来访的人聊天。',
-        '在站长授予的权限里，我也能替 Ta 做事。',
-        '往下看看吧，这里的一切都能变成你的。',
-      ],
-    },
-    platformsTitle: '11 个平台',
-    platformsCaption: '汇进同一个数据库',
-    releaseLatestLabel: '最新版本',
-    releaseKnownLabel: '正式版本',
-    deployerTitle: '安装部署器',
-    deployerSummary: '在浏览器里生成部署配置',
-    deployerAction: '打开',
   },
 
   showcase: {
-    script: 'Showcase',
     kicker: '产品巡览',
     title: '一个站点，装下你的数字生活',
     lead: '首页、角色、报告、资料库、小应用和博客，都住在同一个 Myriad 里。下面的画面全部来自真实的前端。',
@@ -134,29 +130,30 @@ export const zhSite: SiteTranslations = {
   },
 
   platforms: {
-    script: 'Platforms',
     kicker: '平台',
-    title: '11 个平台，汇成同一份数据',
-    lead: '连上你常用的平台，数据写进同一个 PostgreSQL；首页的报告卡、资料库和平台报告读的都是这一份。',
+    title: '11 个平台的足迹，收进一个主页',
+    lead: '接上你常用的账号，玩过的游戏、追过的番、喜欢的歌和写过的代码都会同步到你的站点，也可以设成定时更新。',
+    groups: {
+      played: '玩过的',
+      watched: '看过、听过的',
+      present: '常待的地方',
+    },
     items: {
       github: { name: 'GitHub', data: '仓库、Star、贡献' },
       steam: { name: 'Steam', data: '游戏库、愿望单、游玩统计' },
       youtube: { name: 'YouTube', data: '公开频道数据、最近上传' },
-      discord: { name: 'Discord', data: '画像、服务器、绑定账号' },
+      discord: { name: 'Discord', data: '资料、服务器、绑定账号' },
       myanimelist: { name: 'MyAnimeList', data: '动画、漫画列表与评分' },
       playstation: { name: 'PlayStation', data: '奖杯、奖杯等级、最近游戏' },
       bilibili: { name: 'Bilibili', data: '收藏、追番、观看历史' },
-      netease: { name: '网易云音乐', data: '喜欢的歌与品味' },
+      netease: { name: '网易云音乐', data: '喜欢的歌、音乐品味' },
       bangumi: { name: 'Bangumi', data: '收藏、评分、追看状态' },
       x: { name: 'X', data: '资料与帖子' },
       xbox: { name: 'Xbox', data: '成就、Gamerscore、最近游戏' },
     },
-    flowStore: '同一个数据库',
-    flowOutputs: ['报告卡', '资料库', '平台报告'],
   },
 
   design: {
-    script: 'Design',
     kicker: '界面',
     title: '壁纸定下配色，质感由你挑选',
     lead: '主色从壁纸里提取，标题、按钮和卡片跟着联动；卡片质感可以在玻璃、流体、纯色、轻盈和描边之间切换。点一下试试，整个页面都会跟着变。',
@@ -180,14 +177,13 @@ export const zhSite: SiteTranslations = {
   },
 
   capabilities: {
-    script: 'And more',
     kicker: '还有',
     title: '一个站点，能做的不止这些',
     lead: '数据归属、对外连接、权限和运维，这些也都替你考虑到了。',
     items: {
       selfHosted: {
         title: '数据在你自己的服务器上',
-        body: '单租户，可公开也可私有。数据存进你自己的 PostgreSQL；和角色的对话会发给你配置的模型服务商处理。',
+        body: '站点和数据都放在你自己的服务器上，公开还是私有由你定。聊天和生成报告时，相关内容会发给你配置的模型服务商。',
       },
       work: {
         title: '交给她做事',
@@ -225,7 +221,6 @@ export const zhSite: SiteTranslations = {
   },
 
   deploy: {
-    script: 'Deploy',
     kicker: '部署',
     title: '部署属于你的 Myriad',
     lead: '推荐先用安装部署器生成配置，再在你的 Docker 主机或面板里部署。首次安装、旧站升级和日常维护，教程里都写好了。',
@@ -245,7 +240,7 @@ export const zhSite: SiteTranslations = {
     ],
     openGenerator: '打开安装部署器',
     openGuide: '阅读完整教程',
-    guideTitle: '安装部署教程',
+    guideTitle: '安装教程',
     releases: '发布记录',
     panelsLabel: '部署器支持的平台',
     panels: [
@@ -271,15 +266,15 @@ export const zhSite: SiteTranslations = {
   },
 
   community: {
-    script: 'Community',
     kicker: '社区',
     title: '开源，和大家一起做',
     lead: 'Myriad 以 AGPL-3.0 协议开源。欢迎提 Issue、发 PR，或者只是来聊聊你的想法。',
-    github: { title: 'GitHub', desc: '源码、Issue 与发布记录', action: '点个 Star' },
-    discord: { title: 'Discord', desc: '加入社群' },
-    x: { title: 'X', desc: '关注 @myriadyou' },
-    telegram: { title: 'Telegram', desc: '加入频道' },
-    qq: { title: 'QQ 群', desc: '784229925', action: '复制群号', copied: '群号已复制' },
+    github: { action: '点个 Star' },
+    contributors: { title: '他们正在一起写 Myriad', join: '下一个是你' },
+    discord: { title: 'Discord', desc: '提问、闲聊，晒晒你的站点' },
+    x: { title: 'X', desc: '关注项目动态' },
+    telegram: { title: 'Telegram', desc: '官方社群，随时来聊' },
+    qq: { title: 'QQ 群', desc: '中文群，点击复制', action: '复制群号', copied: '已复制' },
     resourcesLabel: '文档与资源',
     docs: '文档',
     quickstart: '快速开始',
@@ -288,19 +283,13 @@ export const zhSite: SiteTranslations = {
   },
 
   footer: {
-    description: '自托管的个人主页，在 GitHub 上开源。',
-    product: '产品',
-    resources: '资源',
-    community: '社区',
     releases: '发布记录',
     generatorSource: '部署器源码',
     license: 'AGPL-3.0 许可',
   },
 
   configGenerator: {
-    title: 'Myriad 安装部署器',
-    summary: '为新站生成配置，或导入旧编排核对升级。',
-    p1: '选择部署平台、域名、数据库和资源，生成 Compose、环境变量与部署说明；已有站点可先导入旧配置进行兼容性检查。',
+    title: '安装部署器',
     loading: '正在从官方商店加载最新部署器…',
     loadError: '无法加载官方部署器。请检查到 GitHub 的网络连接后重试，或查看官方说明。',
     retry: '重新加载',

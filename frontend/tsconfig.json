@@ -11,20 +11,11 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
       "@components/*": [
         "./src/components/*"
       ],
-      "@layouts/*": [
-        "./src/layouts/*"
-      ],
       "@lib/*": [
         "./src/lib/*"
-      ],
-      "@config": [
-        "./src/config.ts"
       ]
     },
     "resolveJsonModule": true,
@@ -37,14 +28,10 @@
   },
   "include": [
     ".astro/types.d.ts",
-    "src/**/*",
-    "../shared/**/*.json"
+    "src/**/*"
   ],
   "exclude": [
     "node_modules",
-    "dist",
-    "**/*.test.ts",
-    "**/*.test.tsx",
-    "src/**/*.test.ts"
+    "dist"
   ]
 }

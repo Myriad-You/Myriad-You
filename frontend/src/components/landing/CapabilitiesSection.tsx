@@ -1,6 +1,5 @@
 /**
- * 更多能力 —— 便当格
- * 4 列时三行正好排满（2+1+1 / 1+2+1 / 1+1+2），2 列时首格横跨一整行
+ * 更多能力 —— 九项同级，发丝线分隔的文字格；3 列三行或手机单列都正好排满
  */
 
 import { SiDiscord, SiQq, SiTelegram } from '@lib/icons'
@@ -23,39 +22,25 @@ export function CapabilitiesSection() {
     <LandingSection id="capabilities">
       <SectionHeading id="capabilities" heading={c} />
 
-      <ul className="lp-bento">
+      <ul className="lp-caps">
         {CAPABILITIES.map((capability, index) => {
           const Icon = capability.icon
           const copy = c.items[capability.id]
-          const classes = [
-            capability.wide && 'lp-bento__item--wide',
-            index === 0 && 'lp-bento__item--lead',
-          ]
-            .filter(Boolean)
-            .join(' ')
           return (
-            <li key={capability.id} className={classes || undefined}>
-              <Reveal delay={(index % 4) * 70} className="h-full">
-                <article
-                  className={`lp-bento__item glass h-full${index === 0 ? ' lp-bento__item--accent' : ''}`}
-                >
-                  <span className="lp-icon-tile" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <div>
-                    <h3 className="lp-bento__title">{copy.title}</h3>
-                    <p className="lp-bento__body">{copy.body}</p>
+            <li key={capability.id}>
+              <Reveal delay={(index % 3) * 60}>
+                <h3 className="lp-caps__title">
+                  <Icon aria-hidden="true" />
+                  {copy.title}
+                </h3>
+                <p className="lp-caps__body">{copy.body}</p>
+                {capability.id === 'groups' && (
+                  <div className="lp-caps__brands" aria-hidden="true">
+                    {GROUP_BRANDS.map(({ id, icon: Brand, color }) => (
+                      <Brand key={id} style={{ color }} />
+                    ))}
                   </div>
-                  {capability.id === 'groups' && (
-                    <div className="lp-bento__brands" aria-hidden="true">
-                      {GROUP_BRANDS.map(({ id, icon: Brand, color }) => (
-                        <span key={id} className="lp-bento__brand" style={{ color }}>
-                          <Brand />
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </article>
+                )}
               </Reveal>
             </li>
           )

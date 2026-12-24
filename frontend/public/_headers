@@ -1,0 +1,17 @@
+# Cloudflare Pages 的缓存规则
+
+# 文件名带内容哈希，换内容就换名字，可以一直缓存
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 图片和形象包不带哈希：一天内直接用缓存，过期后先用旧的、后台更新
+/figure/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/hero/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/showcase/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

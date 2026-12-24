@@ -1,8 +1,8 @@
-/** Installation facts checked against Myriad v0.6.1 and the Tapp generator. */
+/** Installation facts checked against Myriad v0.9.0 and the Tapp generator. */
 export const deploymentReference = {
-  verifiedAt: '2026-10-01',
-  myriadVersion: 'v0.6.1',
-  generatorVersion: '1.0.6',
+  verifiedAt: '2026-12-24',
+  myriadVersion: 'v0.9.0',
+  generatorVersion: '1.0.8',
 } as const
 
 const repository = 'https://github.com/Myriad-You/Myriad'
@@ -14,9 +14,11 @@ export const deploymentLinks = {
     'https://github.com/Myriad-You/tapp-store/tree/main/apps/com.myriad.config-generator',
   quickstart: `${repository}/blob/${deploymentReference.myriadVersion}/docs/QUICKSTART.md`,
   docker: `${deploymentDocs}/DOCKER_DEPLOYMENT.md`,
+  local: `${deploymentDocs}/DOCKER_DEPLOYMENT.md#local-docker-desktop`,
   storage: `${deploymentDocs}/DATA_LAYOUT.md`,
   setup: `${deploymentDocs}/SETUP_BOOTSTRAP.md`,
   updater: `${deploymentDocs}/UPDATER_QUICKSTART.md`,
+  upgradeNotes: `${repository}/blob/${deploymentReference.myriadVersion}/docs/development/UPGRADE_NOTES.md`,
   backup: `${deploymentDocs}/BACKUP.md`,
   externalDatabase: `${deploymentDocs}/EXTERNAL_POSTGRES.md`,
   ports: `${deploymentDocs}/PORTS.md`,
@@ -47,8 +49,6 @@ export interface DeploymentGuideSection {
 }
 
 export interface DeploymentGuideContent {
-  intro: string
-  verifiedLabel: string
   openGenerator: string
   contentsLabel: string
   resourcesLabel: string

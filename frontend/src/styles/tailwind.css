@@ -1,5 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 
-@config "../../tailwind.config.mjs";
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 
-@plugin "@tailwindcss/typography";
+  /* 不放 ui-monospace：Windows 版 Chrome 会把它映射成语言默认等宽字体（中文为新宋体） */
+  --font-mono: 'Cascadia Mono', consolas, menlo, 'Liberation Mono', monospace;
+}

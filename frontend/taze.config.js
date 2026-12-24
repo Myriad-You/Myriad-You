@@ -13,7 +13,6 @@ export default defineConfig({
     tailwindcss: 'minor',
     react: 'minor',
     'react-dom': 'minor',
-    'react-router-dom': 'minor',
   },
   depFields: {
     overrides: false,

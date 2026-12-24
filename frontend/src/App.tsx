@@ -1,26 +1,16 @@
 /**
- * 主应用入口 —— 静态单页官网
- *
- * 无路由、无后端:只渲染 AppLayout > Home。
- * Providers 精简到首页/小组件实际需要的两个:
- * - I18nProvider(小组件内部大量使用 t())
- * - AnimationPreferenceProvider(动效分级)
+ * 应用入口：静态单页官网，没有路由，也没有后端
  */
 
 import { useEffect } from 'react'
 import CustomScrollbar from './components/CustomScrollbar'
+import { LiquidLens } from './components/LiquidLens'
+import { ToastContainer } from './components/Toast'
 import { getSiteMeta } from './content/site'
-import { AnimationPreferenceProvider } from './contexts/AnimationPreferenceContext'
 import { I18nProvider, useI18n } from './contexts/I18nContext'
-import { AppLayout } from './layouts/AppLayout'
 import Home from './views/Home'
-import './styles/fonts.css'
 import './styles/theme.css'
-import './styles/animations.css'
-import './styles/page-transitions.css'
-import './styles/utility.css'
-import './styles/modals.css'
-import './styles/overrides.css'
+import './styles/base.css'
 import './styles/performance.css'
 // 落地页样式放在最后：与 theme.css 同优先级的规则需要排在它之后
 import './components/landing/landing.css'
@@ -35,36 +25,26 @@ function SiteMetadata() {
   return null
 }
 
-export function App() {
-  // 在 React 应用挂载完成后标记就绪状态(双帧延迟确保基础布局已渲染)
+export default function App() {
+  // 等两帧，基础布局画出来之后再让加载画面退场
   useEffect(() => {
-    let innerRafId: number | null = null
-    const rafId = requestAnimationFrame(() => {
-      innerRafId = requestAnimationFrame(() => {
-        // 通知 PageLoader 应用已就绪
-        if ((window as any).pageLoader) {
-          ;(window as any).pageLoader.markAppReady()
-        }
-      })
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => window.pageLoader?.markAppReady())
     })
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      if (innerRafId !== null) cancelAnimationFrame(innerRafId)
-    }
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   return (
     <I18nProvider>
       <SiteMetadata />
-      <AnimationPreferenceProvider>
-        <CustomScrollbar />
-        <AppLayout>
-          <Home />
-        </AppLayout>
-      </AnimationPreferenceProvider>
+      <CustomScrollbar />
+      <LiquidLens />
+      {/* 背景：一层带主色的浅底，样式见 theme.css */}
+      <div id="bg-container" className="fixed inset-0 -z-10" aria-hidden="true" />
+      <ToastContainer />
+      <div className="relative z-10">
+        <Home />
+      </div>
     </I18nProvider>
   )
 }
-
-export default App

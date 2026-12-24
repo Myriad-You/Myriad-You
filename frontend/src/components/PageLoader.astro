@@ -1,30 +1,15 @@
 ---
-/**
- * 页面加载过渡组件
- * 提供流畅自然的页面切换体验
- */
+/** 加载画面：盖住整页，直到应用画好第一屏再淡出 */
 ---
 
 <div id="page-loader" class="page-loader" aria-live="polite" aria-busy="true">
-  <!-- 统一 Spinner（正典定义见下方 is:global 块），屏幕居中 -->
   <span class="spinner page-loader-spinner" aria-hidden="true"></span>
-  <!-- 品牌字：独立锚定屏幕底部居中，不参与环的居中布局 -->
   <h1 class="loader-brand">Myriad</h1>
 </div>
 
-<!-- React 应用占位容器，初始隐藏，等待完全加载后显示 -->
 <style is:global>
-  /* ============================================================
-     统一 Spinner 正典（.spinner / .spinner-center / spinner-reveal）
-     内联于首屏 HTML：水合前的引导加载器与水合后的 React
-     <Spinner> 组件（components/Spinner.tsx）共用这一份。
-     尺寸/颜色/粗细/速度由 CSS 变量注入。
-
-     @keyframes spin：App 全局正典在 styles/animations.css（随
-     App.tsx 加载）。此处保留同名副本，确保水合前引导环即可旋转
-     （animations.css 随 React 入口加载，晚于首屏）。tapp 沙箱因
-     DOM 隔离另有副本，属 SDK 契约。
-     ============================================================ */
+  /* 加载环：内联在首屏 HTML 里，脚本和样式还没到就能转。
+     尺寸、颜色、粗细、速度由变量给出 */
   .spinner {
     --spinner-size: 16px;
     --spinner-color: currentcolor;
@@ -59,14 +44,6 @@
     }
   }
 
-  /* 区块/页面级加载位：flex 居中容器 */
-  .spinner-center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* 首屏关键副本（与 animations.css 同名同值；水合前可用） */
   @keyframes spin {
     from {
       transform: rotate(0deg) translateZ(0);
@@ -169,111 +146,33 @@
 </style>
 
 <script>
-  /**
-   * 页面加载器控制类
-   * 协调 PageLoader 隐藏和 React 应用显示的时序
-   */
-  class PageLoader {
-    private loader: HTMLElement | null
-    private appRoot: HTMLElement | null
-    private isShowing: boolean = true
-    private hideTimeout: number | null = null
-    private isAppReady: boolean = false
+  const loader = document.getElementById('page-loader')
+  let ready = false
 
-    constructor() {
-      this.loader = document.getElementById('page-loader')
-      this.appRoot = null // 延迟获取，因为 React 可能还没挂载
-    }
+  window.pageLoader = {
+    /** 应用已画好第一屏：淡入应用，同时淡出加载画面 */
+    markAppReady() {
+      if (ready) return
+      ready = true
 
-    /**
-     * 显示加载器
-     */
-    show(): void {
-      if (!this.loader) return
-
-      if (this.hideTimeout) {
-        clearTimeout(this.hideTimeout)
-        this.hideTimeout = null
-      }
-
-      this.loader.classList.remove('hidden')
-      this.loader.setAttribute('aria-busy', 'true')
-      this.isShowing = true
-      this.isAppReady = false
-
-      // 同时隐藏应用
-      if (this.appRoot) {
-        this.appRoot.classList.remove('app-ready')
-      }
-    }
-
-    /**
-     * 标记应用已就绪（React 基础框架已加载）
-     * 各个组件会独立控制自己的淡入显示
-     */
-    markAppReady(): void {
-      if (this.isAppReady) return
-      this.isAppReady = true
-
-      // 获取应用根元素
-      this.appRoot = document.getElementById('app-root')
-
-      // 使用双帧确保 DOM 已更新
+      // 等两帧，确保 DOM 已更新
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          // 显示应用容器
-          if (this.appRoot) {
-            this.appRoot.classList.add('app-ready')
-            // 过渡完成后移除 opacity/transition，避免 Safari 持续保持合成层
-            // 导致 position:fixed 子元素（如顶栏、iframe）无法正常绘制
-            // 使用 setTimeout 而非 transitionend，因为 transitionend 可能被 background-color 等其他过渡先触发
-            const appRootRef = this.appRoot
+          const root = document.getElementById('app-root')
+          if (root) {
+            root.classList.add('app-ready')
+            // 淡入结束后去掉过渡：Safari 一直保留合成层时，里面的 position: fixed 元素会画不出来
             setTimeout(() => {
-              if (appRootRef) {
-                appRootRef.style.opacity = '1'
-                appRootRef.style.transition = 'none'
-              }
-            }, 600) // 0.5s transition + 0.1s buffer
+              root.style.opacity = '1'
+              root.style.transition = 'none'
+            }, 600)
           }
-
-          // 立即开始隐藏加载器
-          this.hide(50)
+          setTimeout(() => {
+            loader?.classList.add('hidden')
+            loader?.setAttribute('aria-busy', 'false')
+          }, 50)
         })
       })
-    }
-
-    /**
-     * 隐藏加载器
-     */
-    hide(delay: number = 200): void {
-      if (!this.loader) return
-
-      this.hideTimeout = window.setTimeout(() => {
-        if (this.loader) {
-          this.loader.classList.add('hidden')
-          this.loader.setAttribute('aria-busy', 'false')
-          this.isShowing = false
-        }
-      }, delay)
-    }
-
-    /**
-     * 检查是否正在显示
-     */
-    isActive(): boolean {
-      return this.isShowing
-    }
-
-    /**
-     * 检查应用是否已就绪
-     */
-    isReady(): boolean {
-      return this.isAppReady
-    }
-  }
-
-  // 创建全局实例
-  if (typeof window !== 'undefined') {
-    ;(window as any).pageLoader = new PageLoader()
+    },
   }
 </script>

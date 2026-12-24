@@ -25,22 +25,12 @@ export function LandingSection({ id, className, children }: LandingSectionProps)
 interface SectionHeadingProps {
   id: string
   heading: SiteSectionHeading
-  align?: 'start' | 'center'
 }
 
-/**
- * 板块标题：花体装饰词（与主页大标题同一套字体与自适应色）压在粗体标题身后，
- * 复刻主页「花体大标题 + 名片」的叠压关系。
- */
-export function SectionHeading({ id, heading, align = 'start' }: SectionHeadingProps) {
+/** 板块标题：标题在左、导语在右，底边对齐；花体字只留给首屏 */
+export function SectionHeading({ id, heading }: SectionHeadingProps) {
   return (
-    <Reveal
-      className={align === 'center' ? 'lp-heading lp-heading--center' : 'lp-heading'}
-    >
-      <p className="lp-heading__kicker">{heading.kicker}</p>
-      <span className="lp-heading__script" aria-hidden="true">
-        {heading.script}
-      </span>
+    <Reveal className="lp-heading">
       <h2 id={`${id}-title`} className="lp-heading__title">
         {heading.title}
       </h2>

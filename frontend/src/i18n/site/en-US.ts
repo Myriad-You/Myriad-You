@@ -5,9 +5,6 @@ export const enSite: SiteTranslations = {
   slogan: 'A myriad of lights, in one place.',
   description:
     'Myriad is a self-hosted personal homepage. It gathers what you leave on other platforms into one site and gives the site a character of its own: she has a 2.5D face, talks with your visitors and does things for you.',
-  homeTitle: 'Myriad',
-  homeUserName: 'Myriad',
-  homeUserBio: 'A myriad of lights, in one place.',
   copyright: '© {year} Myriad',
 
   nav: {
@@ -20,38 +17,37 @@ export const enSite: SiteTranslations = {
     menu: 'Open menu',
     closeMenu: 'Close menu',
     backToTop: 'Back to top',
-    github: 'GitHub',
     stars: '{count} stars on GitHub',
     skipToContent: 'Skip to content',
   },
 
   hero: {
-    badge: 'Self-hosted personal homepage',
     title: 'Let every side of you be seen.',
-    lead: 'Gather what you leave on other platforms into one site, and give it a character of its own: she has a 2.5D face, talks with your visitors and does things for you.',
+    lead: 'Myriad is a personal homepage on your own server. It gathers what you leave across platforms, and a character lives there too: she talks with your visitors and does things for you.',
+    figureAlt: 'Arael, a girl with short pink-to-violet hair in a sailor collar',
+    // 她身后那面小组件墙的演示内容，均为虚构
+    widgets: {
+      greeting: 'Good morning',
+      date: 'Friday, October 23',
+      weather: 'Sunny',
+      city: 'Yokohama',
+      animeFirst: 'Harbor of Falling Stars',
+      animeSecond: 'Lamplight Street',
+      repo: 'A lantern theme for static sites',
+      recent: 'Recent Activity',
+      played: 'Play Time +2 hr 0 min',
+      added: 'Added Paper Planes in Summer',
+      friend: 'Asteroid Reading Room',
+      friendNote: 'Books and essays',
+      devLevel: 'Active Developer',
+      commits: 'Commits',
+      repos: 'Repos',
+    },
     primaryCta: 'Start deploying',
     secondaryCta: 'View on GitHub',
-    persona: {
-      name: 'Arael',
-      role: 'One persona for the whole site',
-      lines: [
-        'Hi, I’m Arael.',
-        'I live in every Myriad site and chat with whoever drops by.',
-        'Within the permissions the owner grants, I do things for them too.',
-        'Scroll down — all of this can be yours.',
-      ],
-    },
-    platformsTitle: '11 platforms',
-    platformsCaption: 'One database for all of it',
-    releaseLatestLabel: 'Latest release',
-    releaseKnownLabel: 'Release',
-    deployerTitle: 'Installation Generator',
-    deployerSummary: 'Generate your deployment in the browser',
-    deployerAction: 'Open',
   },
 
   showcase: {
-    script: 'Showcase',
     kicker: 'Product tour',
     title: 'One site for your whole digital life',
     lead: 'The homepage, her, the reports, the library, small apps and the blog all live in the same Myriad. Everything below is the real frontend.',
@@ -134,10 +130,14 @@ export const enSite: SiteTranslations = {
   },
 
   platforms: {
-    script: 'Platforms',
     kicker: 'Platforms',
-    title: '11 platforms, one set of data',
-    lead: 'Connect the platforms you use. Their data goes into one PostgreSQL database that the report cards, the library and the platform reports all read.',
+    title: 'Your life on 11 platforms, on one homepage',
+    lead: 'Connect the accounts you use. The games you play, the anime you follow, the songs you like and the code you write are synced to your site, on a schedule if you want.',
+    groups: {
+      played: 'Played',
+      watched: 'Watched and heard',
+      present: 'Where you hang out',
+    },
     items: {
       github: { name: 'GitHub', data: 'Repos, stars, contributions' },
       steam: { name: 'Steam', data: 'Library, wishlist, play stats' },
@@ -151,12 +151,9 @@ export const enSite: SiteTranslations = {
       x: { name: 'X', data: 'Profile and posts' },
       xbox: { name: 'Xbox', data: 'Achievements, Gamerscore, recent games' },
     },
-    flowStore: 'One database',
-    flowOutputs: ['Report cards', 'Library', 'Platform reports'],
   },
 
   design: {
-    script: 'Design',
     kicker: 'Design',
     title: 'Your wallpaper sets the colors. You pick the material.',
     lead: 'The main color is taken from the wallpaper, and titles, buttons and cards follow it. Cards can be glass, liquid, solid, airy or outline — pick one and the whole page changes with it.',
@@ -180,14 +177,13 @@ export const enSite: SiteTranslations = {
   },
 
   capabilities: {
-    script: 'And more',
     kicker: 'And more',
     title: 'A site that does more than show',
     lead: 'Ownership, connections, permissions and upkeep are taken care of too.',
     items: {
       selfHosted: {
         title: 'Your data, on your server',
-        body: 'Single-tenant, public or private. Data lives in your own PostgreSQL; conversations with the character are sent to the model provider you configure.',
+        body: 'The site and its data live on your own server, public or private as you choose. When she chats or writes a report, the content involved is sent to the model provider you configure.',
       },
       work: {
         title: 'Let her help',
@@ -225,7 +221,6 @@ export const enSite: SiteTranslations = {
   },
 
   deploy: {
-    script: 'Deploy',
     kicker: 'Deploy',
     title: 'Deploy your own Myriad',
     lead: 'Generate your configuration with the Installation Generator, then deploy it on your Docker host or hosting panel. The guide covers first installs, upgrades and routine upkeep.',
@@ -245,7 +240,7 @@ export const enSite: SiteTranslations = {
     ],
     openGenerator: 'Open the Installation Generator',
     openGuide: 'Read the full guide',
-    guideTitle: 'Installation Guide',
+    guideTitle: 'Guide',
     releases: 'Releases',
     panelsLabel: 'Platforms the generator supports',
     panels: [
@@ -271,15 +266,15 @@ export const enSite: SiteTranslations = {
   },
 
   community: {
-    script: 'Community',
     kicker: 'Community',
     title: 'Open source, built together',
     lead: 'Myriad is open source under AGPL-3.0. Open an issue, send a pull request, or just come and share your ideas.',
-    github: { title: 'GitHub', desc: 'Source, issues and releases', action: 'Star it' },
-    discord: { title: 'Discord', desc: 'Join the community' },
-    x: { title: 'X', desc: 'Follow @myriadyou' },
-    telegram: { title: 'Telegram', desc: 'Join the channel' },
-    qq: { title: 'QQ group', desc: '784229925', action: 'Copy group number', copied: 'Group number copied' },
+    github: { action: 'Star it' },
+    contributors: { title: 'The people building Myriad', join: 'You, next' },
+    discord: { title: 'Discord', desc: 'Ask, chat, and show off your site' },
+    x: { title: 'X', desc: 'Follow what the project is up to' },
+    telegram: { title: 'Telegram', desc: 'The official group, open to everyone' },
+    qq: { title: 'QQ group', desc: 'Chinese group. Click to copy', action: 'Copy group number', copied: 'Copied' },
     resourcesLabel: 'Docs and resources',
     docs: 'Docs',
     quickstart: 'Quick start',
@@ -288,19 +283,13 @@ export const enSite: SiteTranslations = {
   },
 
   footer: {
-    description: 'A self-hosted personal homepage, open source on GitHub.',
-    product: 'Product',
-    resources: 'Resources',
-    community: 'Community',
     releases: 'Releases',
     generatorSource: 'Generator source',
     license: 'AGPL-3.0 license',
   },
 
   configGenerator: {
-    title: 'Myriad Installation Generator',
-    summary: 'Generate a new deployment or check an existing stack for upgrade.',
-    p1: 'Choose a platform, domain, database and resource profile to generate Compose, environment variables and deployment instructions. Existing sites can import their configuration for compatibility checks.',
+    title: 'Generator',
     loading: 'Loading the latest generator from the official store…',
     loadError: 'Unable to load the official generator. Check your connection to GitHub and retry, or read the official instructions.',
     retry: 'Reload',

@@ -6,29 +6,22 @@ import { defineConfig, fontProviders } from 'astro/config'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-/** 天气小组件需要文档级 geolocation 权限 */
-const DOCUMENT_PERMISSIONS_POLICY =
-  'geolocation=(self), microphone=(), camera=()'
-
 /**
- * 开发/预览服务器安全响应头
+ * functions/api 只在 Cloudflare 上运行；开发时把同名路径转发到 Docker Hub，
+ * 本地才能完整走通部署器的「生成配置」。
  */
-function permissionsPolicyPlugin() {
-  const setHeader = (req, res, next) => {
-    if (!res.getHeader('Permissions-Policy')) {
-      res.setHeader('Permissions-Policy', DOCUMENT_PERMISSIONS_POLICY)
-    }
-    next()
-  }
+function registryProxy(rewrite) {
   return {
-    name: 'permissions-policy',
-    configureServer(server) {
-      server.middlewares.use(setHeader)
-    },
-    configurePreviewServer(server) {
-      server.middlewares.use(setHeader)
-    },
+    target: 'https://hub.docker.com',
+    changeOrigin: true,
+    rewrite: url => `/v2/repositories/somekawahitomi/${rewrite(new URL(url, 'http://dev').searchParams)}`,
   }
+}
+const REGISTRY_PROXY = {
+  '/api/image-tags': registryProxy(q =>
+    `${encodeURIComponent(q.get('repo') ?? '')}/tags?page_size=100&ordering=-last_updated`),
+  '/api/updater-digest': registryProxy(q =>
+    `myriad-updater/tags/${encodeURIComponent(q.get('tag') ?? '')}`),
 }
 
 // https://astro.build/config
@@ -45,8 +38,7 @@ export default defineConfig({
     // 产出 dist/index.html(file 格式),配合任意静态服务器直接托管
     format: 'file',
   },
-  // Astro 6: 内置 Fonts API - 自动下载并自托管 Google Fonts，优化性能和隐私
-  // 所有字体均通过此 API 自托管，消除对 Google Fonts CDN 的运行时请求
+  // 构建时下载字体并自托管，访客不会请求 Google Fonts
   fonts: [
     // 主体字体
     {
@@ -62,8 +54,7 @@ export default defineConfig({
         'sans-serif',
       ],
     },
-    // 标题装饰字体（由 useTitleFont hook 按需切换）
-    // 每个字体只注册实际使用的字重（与 fonts.css .title-font-* 对齐），避免多余 face
+    // 花体站名（加载画面与页脚）
     {
       provider: fontProviders.google(),
       name: 'Qwitcher Grypen',
@@ -72,92 +63,15 @@ export default defineConfig({
       styles: ['normal'],
       fallbacks: ['cursive'],
     },
-    {
-      provider: fontProviders.google(),
-      name: 'Codystar',
-      cssVariable: '--font-codystar',
-      weights: [400],
-      styles: ['normal'],
-      fallbacks: ['system-ui'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Henny Penny',
-      cssVariable: '--font-henny-penny',
-      weights: [400],
-      styles: ['normal'],
-      fallbacks: ['system-ui'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Srisakdi',
-      cssVariable: '--font-srisakdi',
-      weights: [700],
-      styles: ['normal'],
-      fallbacks: ['system-ui'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Fleur De Leah',
-      cssVariable: '--font-fleur-de-leah',
-      weights: [400],
-      styles: ['normal'],
-      fallbacks: ['cursive'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'League Script',
-      cssVariable: '--font-league-script',
-      weights: [400],
-      styles: ['normal'],
-      fallbacks: ['cursive'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Megrim',
-      cssVariable: '--font-megrim',
-      weights: [400],
-      styles: ['normal'],
-      fallbacks: ['system-ui'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Silkscreen',
-      cssVariable: '--font-silkscreen',
-      weights: [700],
-      styles: ['normal'],
-      fallbacks: ['system-ui'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'UnifrakturMaguntia',
-      cssVariable: '--font-unifraktur-maguntia',
-      weights: [400],
-      styles: ['normal'],
-      fallbacks: ['serif'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Cinzel',
-      cssVariable: '--font-cinzel',
-      weights: [700],
-      styles: ['normal'],
-      fallbacks: ['serif'],
-    },
   ],
   trailingSlash: 'never',
   vite: {
-    plugins: [
-      tailwindcss(), // Tailwind CSS v4 Vite plugin
-      permissionsPolicyPlugin(),
-    ],
+    plugins: [tailwindcss()],
+    server: { proxy: REGISTRY_PROXY },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
         '@components': path.resolve(__dirname, './src/components'),
-        '@layouts': path.resolve(__dirname, './src/layouts'),
         '@lib': path.resolve(__dirname, './src/lib'),
-        '@config': path.resolve(__dirname, './src/config.ts'),
       },
     },
     // Astro 6 / Vite 7: 客户端 Rollup 输出配置迁移到 environments.client
@@ -167,43 +81,13 @@ export default defineConfig({
           rollupOptions: {
             output: {
               manualChunks: (id) => {
-                // React 核心合并到同一 chunk
-                // jsx-runtime 的模块 id 可能不带 node_modules/react/ 前缀
-                // （pnpm 布局 / 虚拟模块）。不显式归类的话，Rolldown 会把它
-                // 塞进任意 chunk（实测进了 motion），导致所有 JSX chunk
-                // 为了 1KB 的 jsx-runtime 静态依赖整个 124K motion chunk
+                // jsx-runtime 的模块 id 不一定带 node_modules/react/ 前缀，要单独列出
                 if (
                   id.includes('node_modules/react/') ||
                   id.includes('node_modules/react-dom/') ||
                   id.includes('jsx-runtime')
                 ) {
                   return 'react-vendor'
-                }
-                // Motion — 注意 motion-dom / motion-utils 是独立包，
-                // 路径同样含 node_modules/motion，若并入同一 chunk，
-                // 其中被共享的小工具会让整个 124K chunk 变成静态依赖，
-                // 破坏 lazyMotion 的动态加载设计
-                if (id.includes('node_modules/motion-utils')) {
-                  return 'motion-utils'
-                }
-                if (id.includes('node_modules/motion-dom')) {
-                  return 'motion-dom'
-                }
-                if (id.includes('node_modules/motion')) {
-                  return 'motion'
-                }
-                // react-icons 各子包分开打包（仅动态导入时使用）
-                if (id.includes('node_modules/react-icons/fa6/')) {
-                  return 'icons-fa6'
-                }
-                if (id.includes('node_modules/react-icons/fa/')) {
-                  return 'icons-fa'
-                }
-                if (id.includes('node_modules/react-icons/si/')) {
-                  return 'icons-si'
-                }
-                if (id.includes('node_modules/react-icons')) {
-                  return 'icons-base'
                 }
               },
               // 优化文件名用于长期缓存

@@ -1,10 +1,6 @@
 /// <reference path="../.astro/types.d.ts" />
 
-interface ImportMetaEnv {
-  readonly PUBLIC_API_URL: string
-  readonly DEV: boolean
-}
-
-interface ImportMeta {
-  readonly env: ImportMetaEnv
+interface Window {
+  /** 加载画面，见 components/PageLoader.astro */
+  pageLoader?: { markAppReady: () => void }
 }

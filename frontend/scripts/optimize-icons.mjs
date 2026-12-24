@@ -19,12 +19,9 @@
  *     size (the browser downscales). No srcset needed for icons this small.
  *   - saturation 1.05 = a deliberate, subtle vividness bump for the painted UI
  *     icons (the re-encode itself does not wash colour out at q90).
- *   - Brand assets (game logos, the app logo) use saturation 1.0 to keep colours
- *     exact. The HSR wordmark is a CSS mask-image, so it is encoded lossless to
- *     preserve alpha edges (its RGB is irrelevant when used as a mask).
+ *   - The app logo keeps saturation 1.0 so its colours stay exact.
  *
- * Intentionally NOT processed: `public/icons/oauth/*` (already-tiny 64px brand
- * logos), `public/favicon.webp`, and the `*.svg` wordmarks (vector — optimal as-is).
+ * Intentionally NOT processed: `public/favicon.webp`.
  */
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -36,18 +33,14 @@ const RAW = path.join(FE, 'raw')
 const PUB = path.join(FE, 'public')
 
 // Painted UI icon folders under raw/icons/ → cap 192, saturation 1.05, q90.
-const PAINTED_DIRS = [
-  'config', 'notifications', 'control-panel', 'dynamic', 'greeting',
-  'status', 'weather', 'tapp', 'widgets', 'brew',
-]
+const PAINTED_DIRS = ['status', 'weather', 'widgets']
 
 const kb = (b) => `${(b / 1024).toFixed(1)}KB`
 
-async function encode(src, out, { cap, saturation, quality, lossless }) {
+async function encode(src, out, { cap, saturation, quality }) {
   let pipe = sharp(src).resize({ width: cap, height: cap, fit: 'inside', withoutEnlargement: true })
   if (saturation !== 1) pipe = pipe.modulate({ saturation })
-  pipe = lossless ? pipe.webp({ lossless: true, effort: 6 }) : pipe.webp({ quality, effort: 6 })
-  await pipe.toFile(out)
+  await pipe.webp({ quality, effort: 6 }).toFile(out)
   return statSync(out).size
 }
 
@@ -79,20 +72,7 @@ for (const dir of PAINTED_DIRS) {
   }
 }
 
-// 2) Game logos — brand assets (saturation 1.0). starrail.png is a CSS
-//    mask-image → lossless WebP at a larger cap to keep its alpha silhouette crisp.
-const gameRaw = path.join(RAW, 'game-logos')
-if (existsSync(gameRaw)) {
-  for (const f of readdirSync(gameRaw).filter((x) => x.endsWith('.png'))) {
-    const isMask = f === 'starrail.png'
-    await run(`game-logos/${f}${isMask ? ' [mask]' : ''}`,
-      path.join(gameRaw, f),
-      path.join(PUB, 'game-logos', f.replace(/\.png$/, '.webp')),
-      isMask ? { cap: 400, saturation: 1.0, lossless: true } : { cap: 192, saturation: 1.0, quality: 90 })
-  }
-}
-
-// 3) App logo — brand mark, no saturation, downscaled for its ≤120px display.
+// 2) App logo — brand mark, no saturation, downscaled for its ≤120px display.
 const logoRaw = path.join(RAW, 'logo.webp')
 if (existsSync(logoRaw)) {
   await run('logo.webp', logoRaw, path.join(PUB, 'logo.webp'), { cap: 360, saturation: 1.0, quality: 90 })

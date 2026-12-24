@@ -8,7 +8,7 @@
 import type { LucideIcon } from 'lucide-react'
 import type { IconType } from 'react-icons'
 import type { Locale } from '../i18n'
-import type { CapabilityId, PlatformId, ShowcaseId } from '../i18n/site/types'
+import type { CapabilityId, PlatformGroupId, PlatformId, ShowcaseId } from '../i18n/site/types'
 import {
   BangumiIcon,
   FaXbox,
@@ -45,7 +45,7 @@ import {
 // 链接
 // ============================================================================
 
-export const REPO_URL = 'https://github.com/Myriad-You/Myriad'
+const REPO_URL = 'https://github.com/Myriad-You/Myriad'
 
 export const projectLinks = {
   repo: REPO_URL,
@@ -58,6 +58,26 @@ export const projectLinks = {
   tappStore: 'https://github.com/Myriad-You/tapp-store',
 } as const
 
+/**
+ * 主仓库的贡献者，按提交数排序（取自 GitHub 的 contributors 页，不含编码助手）
+ * id 用来取头像，改名也不会失效；有新人合入后在这里加一行
+ */
+export const contributors: readonly { login: string, id: number }[] = [
+  { login: 'mirai-mamori', id: 61381142 },
+  { login: 'leaphy-dev', id: 69081090 },
+  { login: 'Shiroiame-Kusu', id: 42903464 },
+  { login: 'feichuans', id: 72015001 },
+  { login: 'bymoye', id: 27877470 },
+  { login: 'WRXinYue', id: 94453358 },
+  { login: 'Lossalt', id: 107666363 },
+  { login: 'Henglie', id: 90338155 },
+  { login: 'xingjianya-86', id: 176268822 },
+  { login: 'TIANLI0', id: 52097638 },
+  { login: 'nicocatxzc', id: 114812330 },
+  { login: 'meng-luo', id: 79274361 },
+  { login: 'EchoOtaku', id: 251955271 },
+]
+
 export const communityLinks = {
   discord: 'https://discord.gg/Jr5HccgxyD',
   x: 'https://x.com/myriadyou',
@@ -66,12 +86,11 @@ export const communityLinks = {
 } as const
 
 /**
- * GitHub 不可达时首屏展示的已知正式版本。
- * 它不会被称为「最新」（见 hero.releaseKnownLabel），发版后顺手更新即可。
+ * GitHub 不可达或限流时展示的已知正式版本与 Star 数，发版后顺手更新即可。
  */
 export const releaseFallback = {
   version: 'v0.9.0',
-  publishedAt: '2026-11-26T07:46:42Z',
+  stars: 141,
 } as const
 
 // ============================================================================
@@ -90,20 +109,17 @@ export type NavSectionId = (typeof NAV_SECTIONS)[number]
 
 export const NAV_SECTION_ICONS: Record<NavSectionId, LucideIcon> = {
   showcase: LuLayoutDashboard,
-  platforms: LuWaypoints,
+  platforms: LuBlocks,
   design: LuPalette,
   deploy: LuRocket,
-  community: LuUsers,
+  community: LuMessagesSquare,
 }
-
-/** 所有可滚动到的锚点（导航之外还有能力板块） */
-export type LandingSectionId = NavSectionId | 'capabilities'
 
 // ============================================================================
 // 产品巡览（真实录屏）
 // ============================================================================
 
-export type ShowcaseTheme = 'light' | 'dark'
+type ShowcaseTheme = 'light' | 'dark'
 
 export interface ShowcaseEntry {
   id: ShowcaseId
@@ -172,6 +188,16 @@ export const PLATFORMS: readonly PlatformEntry[] = [
   { id: 'xbox', icon: FaXbox, color: '#107c10', darkColor: '#52b043' },
 ]
 
+/** 平台板块的分组；每组不超过 4 个，桌面上正好一行 */
+export const PLATFORM_GROUPS: readonly {
+  id: PlatformGroupId
+  platforms: readonly PlatformId[]
+}[] = [
+  { id: 'played', platforms: ['steam', 'playstation', 'xbox'] },
+  { id: 'watched', platforms: ['bilibili', 'bangumi', 'myanimelist', 'netease'] },
+  { id: 'present', platforms: ['github', 'youtube', 'x', 'discord'] },
+]
+
 // ============================================================================
 // 更多能力（便当格）
 // ============================================================================
@@ -179,18 +205,16 @@ export const PLATFORMS: readonly PlatformEntry[] = [
 export interface CapabilityEntry {
   id: CapabilityId
   icon: LucideIcon
-  /** 大格：占两列 */
-  wide?: boolean
 }
 
 export const CAPABILITIES: readonly CapabilityEntry[] = [
-  { id: 'selfHosted', icon: LuServer, wide: true },
+  { id: 'selfHosted', icon: LuServer },
   { id: 'work', icon: LuBot },
   { id: 'groups', icon: LuUsers },
   { id: 'federation', icon: LuWaypoints },
-  { id: 'visibility', icon: LuEye, wide: true },
+  { id: 'visibility', icon: LuEye },
   { id: 'accounts', icon: LuKeyRound },
   { id: 'languages', icon: LuLanguages },
   { id: 'updates', icon: LuHistory },
-  { id: 'lowMemory', icon: LuMemoryStick, wide: true },
+  { id: 'lowMemory', icon: LuMemoryStick },
 ]

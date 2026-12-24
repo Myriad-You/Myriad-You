@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes } from 'react'
-import { useInView } from '../../hooks/animation'
+import { useInView } from '../../hooks/useInView'
 
 interface RevealProps extends HTMLAttributes<HTMLDivElement> {
   /** 交错延迟（毫秒） */

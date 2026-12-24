@@ -1,91 +1,84 @@
 /**
- * 页脚 —— 品牌 + 三列链接 + 版权与备案，最后以花体签名收尾（呼应首屏大标题）
+ * 页脚：和首屏首尾呼应
+ *
+ * 她眨着一只眼站在花体站名前面（farewell.webp，由播放器导出的静帧），左边一句口号和部署按钮，右边是文档与资源，
+ * 最底下一行放版权、语言与外观。板块导航在页头，社群入口就在上一屏，这里不再重复。
  */
 
+import { LuArrowUp } from '@lib/icons'
 import { deploymentLinks } from '../../content/deployment'
-import { communityLinks, NAV_SECTIONS, projectLinks } from '../../content/landing'
-import { footerConfig, getHomeConfig, siteName } from '../../content/site'
+import { projectLinks } from '../../content/landing'
+import { footerConfig, siteName } from '../../content/site'
 import { useI18n } from '../../contexts/I18nContext'
+import { FooterPreferences } from './FooterPreferences'
 import { handleAnchorClick } from './scroll'
 
 export function LandingFooter() {
   const { t, format } = useI18n()
-  const site = t.site
-  const f = site.footer
-  const home = getHomeConfig(t)
-  const copyright = format(site.copyright, { year: new Date().getFullYear() })
+  const { community, copyright, footer, hero, slogan } = t.site
 
   const external = { target: '_blank', rel: 'noopener noreferrer' } as const
+  const resources = [
+    { href: projectLinks.docs, label: community.docs },
+    { href: projectLinks.quickstart, label: community.quickstart },
+    { href: projectLinks.releases, label: footer.releases },
+    { href: projectLinks.tappStore, label: community.tappStore },
+    { href: deploymentLinks.generator, label: footer.generatorSource },
+    { href: projectLinks.issues, label: community.issues },
+  ]
 
   return (
     <footer className="lp-footer">
       <div className="lp-container">
-        <div className="lp-footer__panel glass">
-          <div className="lp-footer__grid">
-            <div>
-              <div className="lp-footer__brand">
-                <img src={home.portrait} alt="" width={44} height={44} loading="lazy" decoding="async" />
-                <div>
-                  <p className="lp-footer__name">{siteName}</p>
-                  <p className="lp-footer__slogan">{site.slogan}</p>
-                </div>
-              </div>
-              <p className="lp-footer__desc">{f.description}</p>
-            </div>
-
-            <nav aria-label={f.product}>
-              <p className="lp-footer__heading">{f.product}</p>
-              <ul className="lp-footer__links">
-                {NAV_SECTIONS.map((id) => (
-                  <li key={id}>
-                    <a href={`#${id}`} onClick={(event) => handleAnchorClick(event, id)}>
-                      {site[id].kicker}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <nav aria-label={f.resources}>
-              <p className="lp-footer__heading">{f.resources}</p>
-              <ul className="lp-footer__links">
-                <li><a href={projectLinks.docs} {...external}>{site.community.docs}</a></li>
-                <li><a href={projectLinks.quickstart} {...external}>{site.community.quickstart}</a></li>
-                <li><a href={projectLinks.releases} {...external}>{f.releases}</a></li>
-                <li><a href={projectLinks.tappStore} {...external}>{site.community.tappStore}</a></li>
-                <li><a href={deploymentLinks.generator} {...external}>{f.generatorSource}</a></li>
-              </ul>
-            </nav>
-
-            <nav aria-label={f.community}>
-              <p className="lp-footer__heading">{f.community}</p>
-              <ul className="lp-footer__links">
-                <li><a href={projectLinks.repo} {...external}>GitHub</a></li>
-                <li><a href={communityLinks.discord} {...external}>Discord</a></li>
-                <li><a href={communityLinks.x} {...external}>X</a></li>
-                <li><a href={communityLinks.telegram} {...external}>Telegram</a></li>
-                <li><a href={projectLinks.issues} {...external}>{site.community.issues}</a></li>
-              </ul>
-            </nav>
+        <div className="lp-footer__top">
+          <div className="lp-footer__closing">
+            <p className="lp-footer__slogan">{slogan}</p>
+            <a
+              href="#deploy"
+              className="lp-btn lp-btn--primary"
+              onClick={(event) => handleAnchorClick(event, 'deploy')}
+            >
+              {hero.primaryCta}
+              <LuArrowUp aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="lp-footer__bottom">
-            <span>{copyright}</span>
-            <div className="lp-footer__legal">
-              <a href={projectLinks.license} {...external}>{f.license}</a>
-              {footerConfig.icp && (
-                <a href="https://beian.miit.gov.cn/" {...external}>{footerConfig.icp}</a>
-              )}
-              {footerConfig.gongan && (
-                <a href="http://www.beian.gov.cn/" {...external}>{footerConfig.gongan}</a>
-              )}
-            </div>
-          </div>
+          <nav className="lp-footer__links" aria-label={community.resourcesLabel}>
+            <ul>
+              {resources.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} {...external}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <p className="lp-footer__signature" aria-hidden="true">
-          {home.title}
-        </p>
+        <div className="lp-footer__stage" aria-hidden="true">
+          <img
+            src="/figure/farewell.webp"
+            alt=""
+            width={937}
+            height={1250}
+            loading="lazy"
+            decoding="async"
+          />
+          <p>{siteName}</p>
+        </div>
+
+        <div className="lp-footer__bottom">
+          <div className="lp-footer__legal">
+            <span>{format(copyright, { year: new Date().getFullYear() })}</span>
+            <a href={projectLinks.license} {...external}>{footer.license}</a>
+            {footerConfig.icp && (
+              <a href="https://beian.miit.gov.cn/" {...external}>{footerConfig.icp}</a>
+            )}
+            {footerConfig.gongan && (
+              <a href="http://www.beian.gov.cn/" {...external}>{footerConfig.gongan}</a>
+            )}
+          </div>
+          <FooterPreferences />
+        </div>
       </div>
     </footer>
   )

@@ -9,13 +9,11 @@
  */
 
 import { useEffect, useState } from 'react'
-import { projectLinks, releaseFallback } from '../content/landing'
+import { releaseFallback } from '../content/landing'
 
-export interface GithubMeta {
+interface GithubMeta {
   version: string
-  publishedAt: string | null
-  releaseUrl: string
-  stars: number | null
+  stars: number
   /** true = 来自 GitHub 的实时数据；false = 离线兜底 */
   live: boolean
 }
@@ -27,9 +25,7 @@ const REPO_API = 'https://api.github.com/repos/Myriad-You/Myriad'
 
 const FALLBACK: GithubMeta = {
   version: releaseFallback.version,
-  publishedAt: releaseFallback.publishedAt,
-  releaseUrl: projectLinks.releases,
-  stars: null,
+  stars: releaseFallback.stars,
   live: false,
 }
 
@@ -72,8 +68,6 @@ async function getJson(url: string, signal: AbortSignal): Promise<any> {
 
 function normalize(data: {
   version?: unknown
-  publishedAt?: unknown
-  releaseUrl?: unknown
   stars?: unknown
 }): GithubMeta | null {
   const version =
@@ -81,16 +75,10 @@ function normalize(data: {
   const stars = typeof data.stars === 'number' ? data.stars : null
   if (!version && stars === null) return null
   // 只拿到 Star 数时，版本仍用兜底值且不标记为实时
-  if (!version) return { ...FALLBACK, stars }
+  if (!version) return { ...FALLBACK, stars: stars ?? FALLBACK.stars }
   return {
     version,
-    publishedAt: typeof data.publishedAt === 'string' ? data.publishedAt : null,
-    releaseUrl:
-      typeof data.releaseUrl === 'string' &&
-      data.releaseUrl.startsWith('https://github.com/')
-        ? data.releaseUrl
-        : projectLinks.releases,
-    stars,
+    stars: stars ?? FALLBACK.stars,
     live: true,
   }
 }
@@ -109,8 +97,6 @@ async function fromGithub(signal: AbortSignal): Promise<GithubMeta | null> {
   return normalize({
     stars: repoData?.stargazers_count,
     version: releaseData?.tag_name,
-    publishedAt: releaseData?.published_at,
-    releaseUrl: releaseData?.html_url,
   })
 }
 
@@ -120,7 +106,7 @@ function publish(meta: GithubMeta) {
 }
 
 /** 拉取一次（会话内已有实时数据则跳过） */
-export function loadGithubMeta(): Promise<void> {
+function loadGithubMeta(): Promise<void> {
   if (current.live || inflight) return inflight ?? Promise.resolve()
 
   const controller = new AbortController()

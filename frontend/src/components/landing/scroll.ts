@@ -3,19 +3,13 @@
  * 最低动效档与「减少动态效果」下直接跳转。
  */
 
-export function prefersInstantScroll(): boolean {
-  if (typeof window === 'undefined') return true
-  return (
-    document.documentElement.dataset.perfMode === 'exlight' ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
+import { prefersInstantMotion } from '../../utils/motionPreference'
 
 export function scrollToSection(id: string): void {
   const target = document.getElementById(id)
   if (!target) return
   target.scrollIntoView({
-    behavior: prefersInstantScroll() ? 'auto' : 'smooth',
+    behavior: prefersInstantMotion() ? 'auto' : 'smooth',
     block: 'start',
   })
   target.focus({ preventScroll: true })

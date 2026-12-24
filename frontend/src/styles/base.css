@@ -1,0 +1,102 @@
+/* 全站基础样式：排在 theme.css 之后 */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* 原生滚动条一律隐藏，桌面端用 components/CustomScrollbar.tsx，弹窗开合时页面不会左右跳 */
+  scrollbar-width: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@media (width <= 767px) {
+  button {
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* 移动端基础字号 */
+@media (width <= 640px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+@media (width <= 375px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+select {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+select:focus {
+  background: var(--bg-secondary);
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
+/* 自定义滚动条拖拽时，滑块中间的脉冲 */
+@keyframes scrollbar-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: more) {
+  :root {
+    --border-color: rgb(0 0 0 / 30%);
+  }
+
+  html.dark {
+    --border-color: rgb(255 255 255 / 30%);
+  }
+}
+
+/* 减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+  }
+}

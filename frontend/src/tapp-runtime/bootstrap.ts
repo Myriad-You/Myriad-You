@@ -20,6 +20,8 @@ function bootGenerator(payload: RuntimePayload): void {
   const unloadHandlers = new Set<() => unknown>()
   const localeHandlers = new Set<(locale: Locale) => unknown>()
   const requests = new Set<AbortController>()
+  const lookups = new Map<number, (result: { ok: boolean, data?: unknown }) => void>()
+  let lookupId = 0
   const downloads = new Set<string>()
   const modules = new Map<string, { exports: unknown }>()
   const locales: readonly string[] = ['zh-CN', 'en-US', 'ja-JP']
@@ -84,6 +86,10 @@ function bootGenerator(payload: RuntimePayload): void {
     const data: unknown = event.data
     if (event.source !== window.parent || !data || typeof data !== 'object') return
     const message = data as Record<string, unknown>
+    if (message.channel === channel && message.type === 'query-result' && typeof message.id === 'number') {
+      lookups.get(message.id)?.({ ok: message.ok === true, data: message.data })
+      return
+    }
     if (message.channel !== channel || message.type !== 'appearance' ||
       typeof message.locale !== 'string' || !locales.includes(message.locale) ||
       typeof message.primary !== 'string' || !/^#[\da-f]{6}$/i.test(message.primary) ||
@@ -103,37 +109,48 @@ function bootGenerator(payload: RuntimePayload): void {
     return value
   }
 
+  /** Docker Hub sends no CORS headers; the site page performs these fixed lookups for us. */
+  function askHost(name: string, params: Record<string, unknown>): Promise<unknown> {
+    const id = ++lookupId
+    const controller = new AbortController()
+    requests.add(controller)
+    return new Promise((resolve, reject) => {
+      const timeout = window.setTimeout(() => controller.abort(), 15000)
+      const finish = (result: { ok: boolean, data?: unknown }) => {
+        window.clearTimeout(timeout)
+        requests.delete(controller)
+        lookups.delete(id)
+        if (result.ok) resolve(result.data)
+        else reject(new Error('PUBLIC_QUERY_FAILED'))
+      }
+      lookups.set(id, finish)
+      controller.signal.addEventListener('abort', () => finish({ ok: false }), { once: true })
+      window.parent.postMessage({ channel, type: 'query', id, name, repo: params.repo, tag: params.tag }, '*')
+    })
+  }
+
   async function api(name: string, params: Record<string, unknown> = {}): Promise<unknown> {
     if (disposed || !params || typeof params !== 'object' || Array.isArray(params)) {
       throw new Error('PUBLIC_QUERY_NOT_ALLOWED')
     }
     const keys = Object.keys(params)
-    let url: string
-    if (name === 'githubReleases' && keys.length === 0) {
-      url = 'https://api.github.com/repos/Myriad-You/Myriad/releases?per_page=20'
-    } else if ((name === 'dockerHubTags' || name === 'dockerHubTag') &&
-      typeof params.repo === 'string' && repositories.has(params.repo) &&
-      keys.every(key => key === 'repo' || (name === 'dockerHubTag' && key === 'tag'))) {
-      url = `https://hub.docker.com/v2/repositories/somekawahitomi/${params.repo}/tags`
-      if (name === 'dockerHubTags') {
-        url += '?page_size=100&ordering=-last_updated'
-      } else {
-        if (typeof params.tag !== 'string' || !/^\w[\w.-]{0,127}$/.test(params.tag)) {
-          throw new Error('PUBLIC_QUERY_NOT_ALLOWED')
-        }
-        url += `/${encodeURIComponent(params.tag)}`
-      }
-    } else {
-      throw new Error('PUBLIC_QUERY_NOT_ALLOWED')
+    if (name === 'dockerHubTags' && keys.join() === 'repo' &&
+      typeof params.repo === 'string' && repositories.has(params.repo)) {
+      return askHost(name, params)
     }
+    if (name === 'dockerHubTag' && keys.length === 2 && params.repo === 'myriad-updater' &&
+      typeof params.tag === 'string' && /^\w[\w.-]{0,127}$/.test(params.tag)) {
+      return askHost(name, params)
+    }
+    if (name !== 'githubReleases' || keys.length) throw new Error('PUBLIC_QUERY_NOT_ALLOWED')
     const controller = new AbortController()
     requests.add(controller)
     const timeout = window.setTimeout(() => controller.abort(), 12000)
     try {
-      const response = await nativeFetch(url, {
+      const response = await nativeFetch('https://api.github.com/repos/Myriad-You/Myriad/releases?per_page=20', {
         method: 'GET', mode: 'cors', credentials: 'omit', redirect: 'error', cache: 'no-store',
         referrerPolicy: 'no-referrer', signal: controller.signal,
-        headers: { Accept: name === 'githubReleases' ? 'application/vnd.github+json' : 'application/json' },
+        headers: { Accept: 'application/vnd.github+json' },
       })
       if (!response.ok) throw new Error('PUBLIC_QUERY_FAILED')
       const text = await response.text()
@@ -318,7 +335,7 @@ export function createGeneratorDocument(bundle: RemoteGeneratorBundle, locale: L
   const policy = [
     "default-src 'none'", "base-uri 'none'", "object-src 'none'", "frame-src 'none'", "form-action 'none'",
     `script-src 'nonce-${nonce}' 'unsafe-eval'`, "style-src 'unsafe-inline'", "img-src data: blob:",
-    'connect-src https://api.github.com/repos/Myriad-You/Myriad/releases https://hub.docker.com/v2/repositories/somekawahitomi/',
+    'connect-src https://api.github.com/repos/Myriad-You/Myriad/releases',
     "font-src 'none'", "media-src 'none'", "worker-src 'none'",
   ].join('; ')
   const bootstrap = `(${bootGenerator.toString()})(${scriptJson({ bundle, locale, theme })});`

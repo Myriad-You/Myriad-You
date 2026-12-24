@@ -29,6 +29,9 @@ export type PlatformId =
   | 'x'
   | 'xbox'
 
+/** 玩过的 / 看过听过的 / 常待的地方 */
+export type PlatformGroupId = 'played' | 'watched' | 'present'
+
 export type CapabilityId =
   | 'selfHosted'
   | 'work'
@@ -45,10 +48,8 @@ export interface SiteTitledText {
   body: string
 }
 
-/** 板块标题区：花体装饰词 + 小标签 + 标题 + 导语 */
+/** 板块标题区；kicker 是板块的短名，用在页脚与首屏引导 */
 export interface SiteSectionHeading {
-  /** 花体装饰词（拉丁文，仅装饰，读屏忽略） */
-  script: string
   kicker: string
   title: string
   lead: string
@@ -70,10 +71,6 @@ export interface SitePlatformItem {
 export interface SiteTranslations {
   slogan: string
   description: string
-  /** 首屏花体大标题 */
-  homeTitle: string
-  homeUserName: string
-  homeUserBio: string
   copyright: string
 
   nav: {
@@ -86,33 +83,36 @@ export interface SiteTranslations {
     menu: string
     closeMenu: string
     backToTop: string
-    github: string
     /** GitHub Star 数的读屏文案，{count} 为数字 */
     stars: string
     skipToContent: string
   }
 
   hero: {
-    badge: string
     title: string
     lead: string
+    /** 首屏角色的替代文本 */
+    figureAlt: string
+    /** 她身后那面小组件墙的演示内容（虚构） */
+    widgets: {
+      greeting: string
+      date: string
+      weather: string
+      city: string
+      animeFirst: string
+      animeSecond: string
+      repo: string
+      recent: string
+      played: string
+      added: string
+      friend: string
+      friendNote: string
+      devLevel: string
+      commits: string
+      repos: string
+    }
     primaryCta: string
     secondaryCta: string
-    persona: {
-      name: string
-      role: string
-      /** 气泡里轮播的台词 */
-      lines: string[]
-    }
-    platformsTitle: string
-    platformsCaption: string
-    /** 实时取到最新发布时的标签 */
-    releaseLatestLabel: string
-    /** 离线兜底版本的标签（不声称「最新」） */
-    releaseKnownLabel: string
-    deployerTitle: string
-    deployerSummary: string
-    deployerAction: string
   }
 
   showcase: SiteSectionHeading & {
@@ -125,8 +125,7 @@ export interface SiteTranslations {
 
   platforms: SiteSectionHeading & {
     items: Record<PlatformId, SitePlatformItem>
-    flowStore: string
-    flowOutputs: [string, string, string]
+    groups: Record<PlatformGroupId, string>
   }
 
   design: SiteSectionHeading & {
@@ -170,7 +169,8 @@ export interface SiteTranslations {
   }
 
   community: SiteSectionHeading & {
-    github: { title: string, desc: string, action: string }
+    github: { action: string }
+    contributors: { title: string, join: string }
     discord: { title: string, desc: string }
     x: { title: string, desc: string }
     telegram: { title: string, desc: string }
@@ -183,10 +183,6 @@ export interface SiteTranslations {
   }
 
   footer: {
-    description: string
-    product: string
-    resources: string
-    community: string
     releases: string
     generatorSource: string
     license: string
@@ -194,8 +190,6 @@ export interface SiteTranslations {
 
   configGenerator: {
     title: string
-    summary: string
-    p1: string
     loading: string
     loadError: string
     retry: string

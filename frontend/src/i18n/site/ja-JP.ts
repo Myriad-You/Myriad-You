@@ -5,9 +5,6 @@ export const jaSite: SiteTranslations = {
   slogan: '無数の光を、ひとつの場所に。',
   description:
     'Myriad はセルフホストの個人ホームページです。いろいろなプラットフォームに残したものをひとつのサイトに集め、サイトにひとりのキャラクターを置きます。彼女は 2.5D の姿を持ち、訪れた人と話し、あなたの代わりに仕事もします。',
-  homeTitle: 'Myriad',
-  homeUserName: 'Myriad',
-  homeUserBio: '無数の光を、ひとつの場所に。',
   copyright: '© {year} Myriad',
 
   nav: {
@@ -20,39 +17,37 @@ export const jaSite: SiteTranslations = {
     menu: 'メニューを開く',
     closeMenu: 'メニューを閉じる',
     backToTop: 'ページの先頭へ',
-    github: 'GitHub',
     stars: 'GitHub で {count} スター',
     skipToContent: '本文へスキップ',
   },
 
   hero: {
-    badge: 'セルフホストの個人ホームページ',
     title: 'あなたという物語を、ひとつに',
-    lead: 'いろいろなプラットフォームに残したものをひとつのサイトに集め、サイトにひとりのキャラクターを置きます。彼女は 2.5D の姿を持ち、訪れた人と話し、あなたの代わりに仕事もします。',
+    lead: 'Myriad は、自分のサーバーに置く個人ホームページです。いろいろなプラットフォームの足あとを集め、そこにはひとりのキャラクターも住んでいます。訪れた人と話し、あなたの代わりに仕事もします。',
+    figureAlt: 'Arael：ピンクから紫へ移ろうショートヘアで、セーラー襟の少女',
+    // 她身后那面小组件墙的演示内容，均为虚构
+    widgets: {
+      greeting: 'おはようございます',
+      date: '10月23日金曜日',
+      weather: '晴れ',
+      city: '横浜',
+      animeFirst: '星降る港',
+      animeSecond: '夜灯の街',
+      repo: '静的サイト向けの提灯テーマ',
+      recent: '最近のアクティビティ',
+      played: 'プレイ時間 +2 時間 0 分',
+      added: '紙飛行機と夏 を追加',
+      friend: '小惑星書房',
+      friendNote: '読書と随筆',
+      devLevel: 'アクティブ開発者',
+      commits: 'コミット',
+      repos: 'リポジトリ',
+    },
     primaryCta: 'デプロイを始める',
     secondaryCta: 'GitHub で見る',
-    persona: {
-      name: 'Arael',
-      role: 'サイトにひとつのペルソナ',
-      lines: [
-        'こんにちは、Arael です。',
-        'どの Myriad サイトにも住んでいて、訪れた人とおしゃべりします。',
-        'オーナーが許した範囲なら、代わりに仕事もしますよ。',
-        'スクロールしてみて。ぜんぶ、あなたのものにできます。',
-      ],
-    },
-    platformsTitle: '11 のプラットフォーム',
-    platformsCaption: 'データはひとつに',
-    releaseLatestLabel: '最新リリース',
-    releaseKnownLabel: 'リリース',
-    // 2x2 の小さなカードなので短い呼び名（正式名はインストールジェネレーター）
-    deployerTitle: 'ジェネレーター',
-    deployerSummary: 'ブラウザでデプロイ設定を生成',
-    deployerAction: '開く',
   },
 
   showcase: {
-    script: 'Showcase',
     kicker: '製品ツアー',
     title: 'デジタルライフを、ひとつのサイトに',
     lead: 'ホームページ、彼女、レポート、ライブラリ、小さなアプリ、ブログ。どれも同じ Myriad の中にあります。以下の画面はすべて実際のフロントエンドです。',
@@ -135,10 +130,14 @@ export const jaSite: SiteTranslations = {
   },
 
   platforms: {
-    script: 'Platforms',
     kicker: 'プラットフォーム',
-    title: '11 のプラットフォームを、ひとつのデータに',
-    lead: 'よく使うプラットフォームをつなぐと、データはひとつの PostgreSQL に入ります。レポートカード、ライブラリ、プラットフォームレポートはどれも同じデータを読みます。',
+    title: '11 のプラットフォームの足あとを、ひとつのホームページに',
+    lead: 'いつものアカウントをつなぐと、遊んだゲーム、追っているアニメ、好きな曲、書いたコードが自分のサイトに同期されます。定期更新にもできます。',
+    groups: {
+      played: '遊んだもの',
+      watched: '観たもの、聴いたもの',
+      present: 'いつもの居場所',
+    },
     items: {
       github: { name: 'GitHub', data: 'リポジトリ、Star、コントリビューション' },
       steam: { name: 'Steam', data: 'ライブラリ、ウィッシュリスト、プレイ統計' },
@@ -152,12 +151,9 @@ export const jaSite: SiteTranslations = {
       x: { name: 'X', data: 'プロフィールと投稿' },
       xbox: { name: 'Xbox', data: '実績、Gamerscore、最近のゲーム' },
     },
-    flowStore: 'ひとつのデータベース',
-    flowOutputs: ['レポートカード', 'ライブラリ', 'プラットフォームレポート'],
   },
 
   design: {
-    script: 'Design',
     kicker: 'デザイン',
     title: '色は壁紙から、質感はお好みで',
     lead: 'メインカラーは壁紙から抽出され、タイトル、ボタン、カードがそれに連動します。カードの質感はガラス、リキッド、ソリッド、ライト、アウトラインから選べます。押してみてください。ページ全体が変わります。',
@@ -181,14 +177,13 @@ export const jaSite: SiteTranslations = {
   },
 
   capabilities: {
-    script: 'And more',
     kicker: 'ほかにも',
     title: '見せるだけでは終わらないサイト',
     lead: 'データの持ち主、外とのつながり、権限、運用まで考えてあります。',
     items: {
       selfHosted: {
         title: 'データは自分のサーバーに',
-        body: 'シングルテナントで、公開も非公開も可能。データは自分の PostgreSQL に保存され、キャラクターとの会話は設定したモデルのプロバイダに送られて処理されます。',
+        body: 'サイトもデータも自分のサーバーに置き、公開か非公開かも自分で決められます。会話やレポート作成のときは、関係する内容が設定したモデルのプロバイダに送られます。',
       },
       work: {
         title: '彼女に仕事を任せる',
@@ -226,7 +221,6 @@ export const jaSite: SiteTranslations = {
   },
 
   deploy: {
-    script: 'Deploy',
     kicker: 'デプロイ',
     title: '自分だけの Myriad をデプロイ',
     lead: 'インストールジェネレーターで設定を生成し、Docker ホストや管理パネルにデプロイするのがおすすめです。初回インストール、既存サイトの更新、日常の運用はガイドにまとめています。',
@@ -246,7 +240,7 @@ export const jaSite: SiteTranslations = {
     ],
     openGenerator: 'インストールジェネレーターを開く',
     openGuide: 'ガイドをすべて読む',
-    guideTitle: 'インストールガイド',
+    guideTitle: 'ガイド',
     releases: 'リリース一覧',
     panelsLabel: 'ジェネレーターが対応するデプロイ先',
     panels: [
@@ -272,15 +266,15 @@ export const jaSite: SiteTranslations = {
   },
 
   community: {
-    script: 'Community',
     kicker: 'コミュニティ',
     title: 'オープンソースで、みんなとつくる',
     lead: 'Myriad は AGPL-3.0 で公開しています。Issue や PR はもちろん、アイデアを話しに来るだけでも歓迎です。',
-    github: { title: 'GitHub', desc: 'ソースコード、Issue、リリース', action: 'Star する' },
-    discord: { title: 'Discord', desc: 'コミュニティに参加' },
-    x: { title: 'X', desc: '@myriadyou をフォロー' },
-    telegram: { title: 'Telegram', desc: 'チャンネルに参加' },
-    qq: { title: 'QQ グループ', desc: '784229925', action: 'グループ番号をコピー', copied: 'グループ番号をコピーしました' },
+    github: { action: 'Star する' },
+    contributors: { title: 'Myriad をつくっている人たち', join: '次はあなた' },
+    discord: { title: 'Discord', desc: '質問や雑談、サイト紹介に' },
+    x: { title: 'X', desc: 'プロジェクトの動きを追う' },
+    telegram: { title: 'Telegram', desc: '公式グループ。気軽にどうぞ' },
+    qq: { title: 'QQ グループ', desc: '中国語。押すとコピー', action: 'グループ番号をコピー', copied: 'コピー済み' },
     resourcesLabel: 'ドキュメントとリソース',
     docs: 'ドキュメント',
     quickstart: 'クイックスタート',
@@ -289,19 +283,13 @@ export const jaSite: SiteTranslations = {
   },
 
   footer: {
-    description: 'セルフホストの個人ホームページ。GitHub でオープンソース公開中。',
-    product: '製品',
-    resources: 'リソース',
-    community: 'コミュニティ',
     releases: 'リリース一覧',
     generatorSource: 'ジェネレーターのソース',
     license: 'AGPL-3.0 ライセンス',
   },
 
   configGenerator: {
-    title: 'Myriad インストールジェネレーター',
-    summary: '新規配置の設定生成と既存構成の更新チェック。',
-    p1: 'プラットフォーム、ドメイン、データベース、リソースを選び、Compose、環境変数、配置手順を生成します。既存サイトの設定を取り込んで互換性も確認できます。',
+    title: 'ジェネレーター',
     loading: '公式ストアから最新ジェネレーターを読み込み中…',
     loadError: '公式ジェネレーターを読み込めませんでした。GitHub への接続を確認して再試行するか、公式の説明をご覧ください。',
     retry: '再読み込み',
