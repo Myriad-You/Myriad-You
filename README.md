@@ -11,7 +11,7 @@ Myriad 的官方静态网站 —— 单页、纯静态、零后端依赖。
 - 「安装部署教程」提供从服务器准备、配置生成、首次初始化到 HTTPS、旧站升级和整站备份的步骤，支持中文、英文和日文。
 - 「Myriad 安装部署器」通过轻量独立运行时加载官方 [com.myriad.config-generator](https://github.com/Myriad-You/tapp-store/tree/main/apps/com.myriad.config-generator)。每次打开先读取 `tapp-store/main` 的提交 SHA，再从同一提交下载目录、manifest、页面、样式、模块与词典。官网不再运行内置的生成器副本；上游保持接口兼容时，无需更新或重新发布官网就能使用新版。
 - 远端应用只在没有同源权限的 sandbox iframe 内运行。宿主提供 CommonJS、语言与主题、通知、浏览器文件下载及固定的公共版本查询接口，应用无法读写官网 DOM、cookie 或存储。语言和主题变化不重建正在填写的表单。GitHub 不可达、资源不一致或新增未支持的能力时会显示重试与官方说明入口。
-- 加载部署器需要访问 GitHub；镜像版本查询会使用 GitHub Release 和 Docker Hub；Docker Hub 不允许浏览器跨站读取，由官网页面经同源 `/api/image-tags`、`/api/updater-digest`(Pages Functions)代查，开发服务器会转发同名路径。没有 Functions 的静态托管查不到镜像，部署器无法生成配置。网络受限时可按官方说明手动填写已发布的版本。配置包含凭据，请保存在可信设备上，不要公开分享。
+- 加载部署器需要访问 GitHub；镜像版本查询会使用 GitHub Release 和 Docker Hub；Docker Hub 不允许浏览器跨站读取，由官网页面经同源 `/api/image-tags`、`/api/updater-digest`(Pages Functions)代查，Docker Hub 限流时改查 Docker 镜像仓库接口；开发服务器会转发同名路径。没有 Functions 的静态托管查不到镜像，部署器无法生成配置。网络受限时可按官方说明手动填写已发布的版本。配置包含凭据，请保存在可信设备上，不要公开分享。
 - 最新版本与 Star 数优先请求同源 `/api/github-meta`(Cloudflare Pages Function，边缘缓存 10 分钟),本地开发或没有 Functions 的托管直连 GitHub API；都取不到时回落到 `content/landing.ts` 的 `releaseFallback`。
 
 ## 本地运行

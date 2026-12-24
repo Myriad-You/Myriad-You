@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createContext, Script } from 'node:vm'
+import { listTags, readTag } from '../functions/lib/docker-hub.js'
 import { queryImageRegistry } from '../src/services/imageRegistry.ts'
 import { loadRemoteGenerator } from '../src/services/remoteGenerator.ts'
 import { createGeneratorDocument } from '../src/tapp-runtime/bootstrap.ts'
@@ -564,4 +565,42 @@ await test('an onReady exception is a startup failure even after the ready flag 
   ])
   assert.equal(state.document.getElementById('runtime-notifications').children.length, 0)
   assert.ok(!JSON.stringify(state.messages).includes('CONFIGURATION_SENTINEL'))
+})
+
+await test('image lookups fall back to the registry when Docker Hub refuses, and report both failures', async () => {
+  const digest = `sha256:${'a'.repeat(64)}`
+  const original = globalThis.fetch
+  let calls = []
+  let refused = []
+  globalThis.fetch = async (url, options = {}) => {
+    const { host, pathname, searchParams } = new URL(url)
+    calls.push({ host, pathname, method: options.method, headers: options.headers })
+    if (refused.includes(host)) return new Response('', { status: 429 })
+    if (host === 'auth.docker.io') return Response.json({ token: searchParams.get('scope') })
+    if (host === 'hub.docker.com') {
+      return Response.json(pathname.endsWith('/tags') ? { results: [{ name: 'v0.9.0' }] } : { digest, images: [] })
+    }
+    return options.method === 'HEAD'
+      ? new Response(null, { headers: { 'docker-content-digest': digest } })
+      : Response.json({ tags: ['v0.8.0', 'v0.9.0'] })
+  }
+  try {
+    assert.deepEqual(await listTags('myriad-backend'), [{ name: 'v0.9.0' }])
+    assert.deepEqual(calls.map(call => call.host), ['hub.docker.com'])
+
+    refused = ['hub.docker.com']
+    calls = []
+    assert.deepEqual(await listTags('myriad-backend'), [{ name: 'v0.8.0' }, { name: 'v0.9.0' }])
+    assert.deepEqual(await readTag('myriad-updater', 'v0.9.0'), { digest, images: [] })
+    const manifest = calls.at(-1)
+    assert.equal(manifest.method, 'HEAD')
+    assert.equal(manifest.pathname, '/v2/somekawahitomi/myriad-updater/manifests/v0.9.0')
+    assert.match(manifest.headers.accept, /image\.index/)
+    assert.equal(manifest.headers.authorization, 'Bearer repository:somekawahitomi/myriad-updater:pull')
+
+    refused = ['hub.docker.com', 'registry-1.docker.io']
+    await assert.rejects(listTags('myriad-backend'), /Docker Hub responded 429; Docker registry responded 429/)
+  } finally {
+    globalThis.fetch = original
+  }
 })
