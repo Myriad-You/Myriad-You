@@ -28,6 +28,7 @@ import {
   LuRocket,
   LuScanFace,
   LuServer,
+  LuStore,
   LuUsers,
   LuWaypoints,
   SiBilibili,
@@ -40,6 +41,7 @@ import {
   SiX,
   SiYoutube,
 } from '@lib/icons'
+import storeApps from './tapps.json'
 
 // ============================================================================
 // 链接
@@ -100,6 +102,7 @@ export const releaseFallback = {
 export const NAV_SECTIONS = [
   'showcase',
   'platforms',
+  'apps',
   'design',
   'deploy',
   'community',
@@ -110,6 +113,7 @@ export type NavSectionId = (typeof NAV_SECTIONS)[number]
 export const NAV_SECTION_ICONS: Record<NavSectionId, LucideIcon> = {
   showcase: LuLayoutDashboard,
   platforms: LuBlocks,
+  apps: LuStore,
   design: LuPalette,
   deploy: LuRocket,
   community: LuMessagesSquare,
@@ -143,7 +147,7 @@ export const SHOWCASE: readonly ShowcaseEntry[] = [
   { id: 'blog', icon: LuPenLine, width: 800, height: 500, themes: ['light'] },
 ]
 
-const MEDIA_LANG: Record<Locale, string> = {
+const MEDIA_LANG: Record<Locale, 'zh' | 'en' | 'ja'> = {
   'zh-CN': 'zh',
   'en-US': 'en',
   'ja-JP': 'ja',
@@ -197,6 +201,42 @@ export const PLATFORM_GROUPS: readonly {
   { id: 'watched', platforms: ['bilibili', 'bangumi', 'myanimelist', 'netease'] },
   { id: 'present', platforms: ['github', 'youtube', 'x', 'discord'] },
 ]
+
+// ============================================================================
+// 应用（Tapp 商店）
+// ============================================================================
+
+/** 商店里的一个应用；tapps.json 由 `pnpm sync:tapps` 生成 */
+export interface StoreApp {
+  id: string
+  name: { zh: string, en?: string, ja?: string }
+  author: string
+  color?: string
+  /** 没有矢量图标的应用用一个字符代替 */
+  glyph?: string
+  /** 有截图的语言；只有会随机展示的应用才有 */
+  shots?: string[]
+}
+
+export const STORE_APPS: readonly StoreApp[] = storeApps
+export const FEATURED_APPS = STORE_APPS.filter((app) => app.shots)
+
+/** 应用没有这种语言时显示中文，与商店一致 */
+export function appName({ name }: StoreApp, locale: Locale): string {
+  return name[MEDIA_LANG[locale]] ?? name.zh
+}
+
+export function appShot({ id, shots }: StoreApp, locale: Locale): string {
+  const lang = MEDIA_LANG[locale]
+  return `/tapps/${id}-${shots?.includes(lang) ? lang : 'zh'}.webp`
+}
+
+export function appIcon({ id, glyph }: StoreApp): string | undefined {
+  return glyph ? undefined : `/tapps/icons/${id}.svg`
+}
+
+/** 「自己做一个 Tapp」下面的入口：各自翻到开发教程的那一节 */
+export const TAPP_GUIDE_TOPICS = ['widget', 'api', 'design', 'publish'] as const
 
 // ============================================================================
 // 更多能力（便当格）

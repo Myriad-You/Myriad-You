@@ -22,6 +22,7 @@ import {
 export {
   ArrowDown as LuArrowDown,
   ArrowUp as LuArrowUp,
+  ArrowUpRight as LuArrowUpRight,
   Blocks as LuBlocks,
   BookOpen as LuBookOpen,
   Bot as LuBot,
@@ -50,6 +51,7 @@ export {
   Server as LuServer,
   SquareTerminal as LuSquareTerminal,
   Star as LuStar,
+  Store as LuStore,
   Users as LuUsers,
   Waypoints as LuWaypoints,
   Wrench as LuWrench,

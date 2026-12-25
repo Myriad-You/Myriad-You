@@ -1,0 +1,359 @@
+[
+  {
+    "id": "com.myriad.music-player",
+    "name": {
+      "zh": "音乐播放器",
+      "en": "Music Player",
+      "ja": "ミュージックプレーヤー"
+    },
+    "author": "Myriad Team",
+    "color": "#E91E63",
+    "shots": [
+      "zh",
+      "en",
+      "ja"
+    ]
+  },
+  {
+    "id": "com.myriad.quick-notes",
+    "name": {
+      "zh": "便携便签",
+      "en": "Quick Notes",
+      "ja": "クイックノート"
+    },
+    "author": "Myriad Team",
+    "color": "#FFA726",
+    "shots": [
+      "zh",
+      "en",
+      "ja"
+    ]
+  },
+  {
+    "id": "com.myriad.config-generator",
+    "name": {
+      "zh": "Myriad 安装配置生成",
+      "en": "Myriad Install Config Generator",
+      "ja": "Myriad インストール設定ジェネレーター"
+    },
+    "author": "Myriad Team",
+    "color": "#6366F1"
+  },
+  {
+    "id": "com.myriad.doudizhu",
+    "name": {
+      "zh": "斗地主",
+      "en": "Fight the Landlord",
+      "ja": "闘地主"
+    },
+    "author": "Myriad Team",
+    "color": "#08745b",
+    "shots": [
+      "zh",
+      "en",
+      "ja"
+    ]
+  },
+  {
+    "id": "com.myriad.aro",
+    "name": {
+      "zh": "Aro"
+    },
+    "author": "Myriad Team",
+    "color": "#6366f1",
+    "shots": [
+      "zh",
+      "en",
+      "ja"
+    ]
+  },
+  {
+    "id": "cn.wyyzxzyg.cdn-cache",
+    "name": {
+      "zh": "CDN 缓存刷新",
+      "en": "CDN Cache Purge",
+      "ja": "CDN キャッシュ更新"
+    },
+    "author": "我願一直向著陽光.℡",
+    "color": "#f97316"
+  },
+  {
+    "id": "cn.wyyzxzyg.minecraft-hub",
+    "name": {
+      "zh": "Minecraft 工具箱"
+    },
+    "author": "我願一直向著陽光.℡",
+    "color": "#55b943"
+  },
+  {
+    "id": "site.abloom.meliora",
+    "name": {
+      "zh": "Meliora 播放器",
+      "en": "Meliora Player"
+    },
+    "author": "abloom25",
+    "color": "#151318"
+  },
+  {
+    "id": "cn.xciy.rocom.merchant",
+    "name": {
+      "zh": "洛克王国情报台",
+      "en": "RocoM Merchant Intel"
+    },
+    "author": "StarChen",
+    "color": "#745aa8"
+  },
+  {
+    "id": "cn.xciy.xingchen.widgets",
+    "name": {
+      "zh": "星辰小组件",
+      "en": "Star Widgets"
+    },
+    "author": "StarChen",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "cn.echootaku.days",
+    "name": {
+      "zh": "朝夕",
+      "en": "Days",
+      "ja": "日々"
+    },
+    "author": "EchoOtaku",
+    "color": "#D97757",
+    "shots": [
+      "zh",
+      "en",
+      "ja"
+    ]
+  },
+  {
+    "id": "org.smcresearchhk.math",
+    "name": {
+      "zh": "函数图形计算器",
+      "en": "Function Graph Calculator",
+      "ja": "関数グラフ計算機"
+    },
+    "author": "sssr7844",
+    "color": "#0EA5E9"
+  },
+  {
+    "id": "cn.xciy.rsshub-radar",
+    "name": {
+      "zh": "RSSHub 雷达",
+      "en": "RSSHub Radar",
+      "ja": "RSSHub レーダー"
+    },
+    "author": "StarChen",
+    "color": "#58F2D0",
+    "shots": [
+      "zh"
+    ]
+  },
+  {
+    "id": "cn.echootaku.github-workbench",
+    "name": {
+      "zh": "GitHub 工作台",
+      "en": "GitHub Workbench",
+      "ja": "GitHub ワークベンチ"
+    },
+    "author": "EchoOtaku",
+    "color": "#6E5EA8"
+  },
+  {
+    "id": "cn.echootaku.gomoku",
+    "name": {
+      "zh": "联邦五子棋",
+      "en": "Federated Gomoku",
+      "ja": "連合五目並べ"
+    },
+    "author": "EchoOtaku",
+    "color": "#7257c7",
+    "shots": [
+      "zh"
+    ]
+  },
+  {
+    "id": "cn.wyyzxzyg.search-submit",
+    "name": {
+      "zh": "搜索引擎收录提交"
+    },
+    "author": "我願一直向著陽光.℡",
+    "color": "#2563eb"
+  },
+  {
+    "id": "com.myriad.three-lab",
+    "name": {
+      "zh": "Three 实验室",
+      "en": "Three Lab",
+      "ja": "Three ラボ"
+    },
+    "author": "Myriad Team",
+    "color": "#6366f1"
+  },
+  {
+    "id": "top.360nenz.metro-guide",
+    "name": {
+      "zh": "地铁通"
+    },
+    "author": "360NENZ",
+    "color": "#0F766E"
+  },
+  {
+    "id": "cn.echootaku.sponsors",
+    "name": {
+      "zh": "赞助者名单",
+      "en": "Sponsor Roster",
+      "ja": "スポンサー名簿"
+    },
+    "author": "EchoOtaku",
+    "color": "#C06C58"
+  },
+  {
+    "id": "cn.echootaku.echo-stage",
+    "name": {
+      "zh": "回声剧场",
+      "en": "Echo Stage",
+      "ja": "エコーステージ"
+    },
+    "author": "EchoOtaku",
+    "color": "#315d75"
+  },
+  {
+    "id": "cn.echootaku.railway-studio",
+    "name": {
+      "zh": "轨路工坊",
+      "en": "Railway Studio",
+      "ja": "レールウェイスタジオ"
+    },
+    "author": "EchoOtaku",
+    "color": "#1f8ca8",
+    "shots": [
+      "zh",
+      "en",
+      "ja"
+    ]
+  },
+  {
+    "id": "cn.astelysin.signature-board",
+    "name": {
+      "zh": "共享签名板",
+      "en": "Shared Signature Board",
+      "ja": "共有サインボード"
+    },
+    "author": "Astelysin",
+    "color": "#8b5cf6",
+    "glyph": "✍️",
+    "shots": [
+      "zh"
+    ]
+  },
+  {
+    "id": "cn.astelysin.protein-viewer",
+    "name": {
+      "zh": "蛋白质 3D 结构查看器",
+      "en": "Protein 3D Viewer",
+      "ja": "タンパク質 3D ビューア"
+    },
+    "author": "Astelysin",
+    "color": "#0ea5e9"
+  },
+  {
+    "id": "ink.kei.arknights",
+    "name": {
+      "zh": "Arknights",
+      "en": "Arknights"
+    },
+    "author": "Leaphy",
+    "glyph": "♜"
+  },
+  {
+    "id": "cn.wyyzxzyg.daily-brief",
+    "name": {
+      "zh": "今日简报",
+      "en": "Daily Brief",
+      "ja": "今日のブリーフ"
+    },
+    "author": "我願一直向著陽光.℡",
+    "color": "#F4B860"
+  },
+  {
+    "id": "cn.echootaku.persona-stickers",
+    "name": {
+      "zh": "人设表情工坊",
+      "en": "Persona Sticker Lab",
+      "ja": "ペルソナスタンプ工房"
+    },
+    "author": "EchoOtaku",
+    "color": "#6558D9",
+    "shots": [
+      "zh"
+    ]
+  },
+  {
+    "id": "cn.echootaku.wiki",
+    "name": {
+      "zh": "Wiki",
+      "en": "Wiki",
+      "ja": "Wiki"
+    },
+    "author": "EchoOtaku",
+    "color": "#5B7C70"
+  },
+  {
+    "id": "cn.echootaku.footprint-earth",
+    "name": {
+      "zh": "足迹地球",
+      "en": "Footprint Earth",
+      "ja": "足あと地球"
+    },
+    "author": "EchoOtaku",
+    "color": "#246b7c",
+    "shots": [
+      "zh"
+    ]
+  },
+  {
+    "id": "io.github.xingjianya-86.linknav",
+    "name": {
+      "zh": "链接小窝",
+      "en": "LinkNav",
+      "ja": "リンクの小部屋"
+    },
+    "author": "xingjianya-86",
+    "color": "#ffb7ce",
+    "shots": [
+      "zh"
+    ]
+  },
+  {
+    "id": "io.github.xingjianya-86.genshin-toolbox",
+    "name": {
+      "zh": "应急食品",
+      "en": "Emergency Food",
+      "ja": "緊急食料"
+    },
+    "author": "xingjianya-86",
+    "color": "#ffd166"
+  },
+  {
+    "id": "io.github.xingjianya-86.bat-toolbox",
+    "name": {
+      "zh": "银河球棒侠",
+      "en": "Galactic Batter",
+      "ja": "銀河バットマン"
+    },
+    "author": "xingjianya-86",
+    "color": "#ffcf4d"
+  },
+  {
+    "id": "cn.sua17.journal-notes",
+    "name": {
+      "zh": "手账笔记",
+      "en": "Journal Notes",
+      "ja": "ジャーナルノート"
+    },
+    "author": "sua17",
+    "color": "#F59E0B"
+  }
+]

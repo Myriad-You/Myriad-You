@@ -1,0 +1,296 @@
+{
+  "widget:register": {
+    "level": "privileged",
+    "zh-CN": ["注册小组件", "仅允许管理员注册自定义小组件到主页"],
+    "en-US": ["Register Widget", "Allow administrators to register custom widgets to the homepage"],
+    "ja-JP": ["ウィジェット登録", "管理者によるホームページへのカスタムウィジェット登録を許可"]
+  },
+  "platform:read": {
+    "level": "basic",
+    "zh-CN": ["读取平台数据", "允许读取已有的平台数据"],
+    "en-US": ["Read Platform Data", "Allow reading existing platform data"],
+    "ja-JP": ["プラットフォームデータ読取", "既存のプラットフォームデータ読取を許可"]
+  },
+  "platform:write": {
+    "level": "privileged",
+    "zh-CN": ["写入平台数据", "允许添加新的平台数据条目"],
+    "en-US": ["Write Platform Data", "Allow adding new platform data entries"],
+    "ja-JP": ["プラットフォームデータ書込", "新しいプラットフォームデータエントリの追加を許可"]
+  },
+  "platform:register": {
+    "level": "privileged",
+    "zh-CN": ["注册平台", "允许注册自定义数据平台"],
+    "en-US": ["Register Platform", "Allow registering custom data platform"],
+    "ja-JP": ["プラットフォーム登録", "カスタムデータプラットフォームの登録を許可"]
+  },
+  "analytics:read": {
+    "level": "basic",
+    "zh-CN": ["读取访问统计", "允许读取站点访客统计聚合数据（不含访客身份）"],
+    "en-US": ["Read Site Analytics", "Allow reading aggregated site visitor stats (no visitor identities)"],
+    "ja-JP": ["アクセス統計の読取", "サイト訪問統計の集計データ読取を許可（訪問者識別子は含まない）"]
+  },
+  "ai:generate": {
+    "level": "elevated",
+    "zh-CN": ["AI 生成", "允许调用 AI 生成内容"],
+    "en-US": ["AI Generate", "Allow calling AI to generate content"],
+    "ja-JP": ["AI 生成", "AI によるコンテンツ生成を許可"]
+  },
+  "ai:analyze": {
+    "level": "elevated",
+    "zh-CN": ["AI 分析", "允许调用 AI 分析数据"],
+    "en-US": ["AI Analyze", "Allow calling AI to analyze data"],
+    "ja-JP": ["AI 分析", "AI によるデータ分析を許可"]
+  },
+  "ai:chat": {
+    "level": "elevated",
+    "zh-CN": ["AI 对话", "允许调用 AI 进行对话"],
+    "en-US": ["AI Chat", "Allow calling AI for conversation"],
+    "ja-JP": ["AI チャット", "AI との会話を許可"]
+  },
+  "ai:image": {
+    "level": "elevated",
+    "zh-CN": ["AI 图片生成", "允许调用 AI 生成图片"],
+    "en-US": ["AI Image Generation", "Allow calling AI to generate images"],
+    "ja-JP": ["AI 画像生成", "AI による画像生成を許可"]
+  },
+  "ai:search": {
+    "level": "elevated",
+    "zh-CN": ["AI 联网搜索", "允许调用联网搜索（TinyFish / Gemini grounding）"],
+    "en-US": ["AI Web Search", "Allow web search via TinyFish (Gemini grounding fallback)"],
+    "ja-JP": ["AI ウェブ検索", "TinyFish（未設定時は Gemini grounding）によるウェブ検索を許可"]
+  },
+  "3d:generate": {
+    "level": "elevated",
+    "zh-CN": ["3D 模型生成", "允许调用 Tripo 生成、绑定或重定向 3D 模型"],
+    "en-US": ["3D Model Generation", "Allow calling Tripo to generate, rig, or retarget 3D models"],
+    "ja-JP": ["3Dモデル生成", "Tripo による3Dモデル生成・リグ・リターゲットを許可"]
+  },
+  "report:read": {
+    "level": "basic",
+    "zh-CN": ["读取报告", "允许读取生成的报告数据"],
+    "en-US": ["Read Report", "Allow reading generated report data"],
+    "ja-JP": ["レポート読取", "生成されたレポートデータの読取を許可"]
+  },
+  "report:write": {
+    "level": "privileged",
+    "zh-CN": ["写入报告", "允许创建、更新和删除报告"],
+    "en-US": ["Write Report", "Allow creating, updating and deleting reports"],
+    "ja-JP": ["レポート書込", "レポートの作成、更新、削除を許可"]
+  },
+  "storage:read": {
+    "level": "basic",
+    "zh-CN": ["读取本地存储", "允许读取该应用自己的私有存储数据（只读，不产生持久写入）"],
+    "en-US": ["Read Local Storage", "Allow reading this app’s own private storage (read-only, never persists writes)"],
+    "ja-JP": ["ローカルストレージ読取", "このアプリ専用のプライベートストレージの読み取りを許可（読み取り専用、永続書き込みなし）"]
+  },
+  "storage:write": {
+    "level": "elevated",
+    "zh-CN": ["写入本地存储", "允许写入该应用的私有存储空间"],
+    "en-US": ["Write Local Storage", "Allow writing to this app’s private storage"],
+    "ja-JP": ["ローカルストレージ書込", "このアプリ専用のプライベートストレージへの書き込みを許可"]
+  },
+  "ui:notification": {
+    "level": "basic",
+    "zh-CN": ["发送通知", "允许发送系统通知"],
+    "en-US": ["Send Notification", "Allow sending system notifications"],
+    "ja-JP": ["通知送信", "システム通知の送信を許可"]
+  },
+  "ui:fullscreen": {
+    "level": "basic",
+    "zh-CN": ["全屏模式", "允许请求全屏显示"],
+    "en-US": ["Fullscreen Mode", "Allow requesting fullscreen display"],
+    "ja-JP": ["フルスクリーンモード", "フルスクリーン表示のリクエストを許可"]
+  },
+  "ui:theme": {
+    "level": "basic",
+    "zh-CN": ["读取主题", "允许读取当前主题设置"],
+    "en-US": ["Read Theme", "Allow reading current theme settings"],
+    "ja-JP": ["テーマ読取", "現在のテーマ設定の読取を許可"]
+  },
+  "ui:confirm": {
+    "level": "basic",
+    "zh-CN": ["确认对话框", "允许显示确认对话框"],
+    "en-US": ["Confirm Dialog", "Allow showing confirm dialogs"],
+    "ja-JP": ["確認ダイアログ", "確認ダイアログの表示を許可"]
+  },
+  "ui:openUrl": {
+    "level": "basic",
+    "zh-CN": ["打开声明链接", "允许通过宿主打开 Manifest openUrls 中声明的链接（未声明地址一律拒绝）"],
+    "en-US": ["Open Declared Links", "Allow the host to open links declared in Manifest openUrls (all other URLs are rejected)"],
+    "ja-JP": ["宣言リンクを開く", "Manifest openUrls で宣言したリンクのみホスト経由で開く（未宣言 URL は拒否）"]
+  },
+  "network:fetch": {
+    "level": "elevated",
+    "zh-CN": ["网络请求", "允许声明式服务端 HTTP API（远端图片走 media:remote）"],
+    "en-US": ["Network Fetch", "Allow declared server-side HTTP APIs (remote images use media:remote)"],
+    "ja-JP": ["ネットワークリクエスト", "宣言型のサーバー側 HTTP API を許可（リモート画像は media:remote）"]
+  },
+  "media:control": {
+    "level": "basic",
+    "zh-CN": ["媒体控制", "允许控制媒体播放（播放、暂停、切换等）"],
+    "en-US": ["Media Control", "Allow controlling media playback (play, pause, switch, etc.)"],
+    "ja-JP": ["メディア制御", "メディア再生の制御（再生、一時停止、切替など）を許可"]
+  },
+  "media:read": {
+    "level": "basic",
+    "zh-CN": ["读取媒体状态", "允许读取当前媒体播放状态"],
+    "en-US": ["Read Media Status", "Allow reading current media playback status"],
+    "ja-JP": ["メディア状態読取", "現在のメディア再生状態の読取を許可"]
+  },
+  "media:audio": {
+    "level": "basic",
+    "zh-CN": ["播放音频", "允许在沙箱内播放包内/blob/data 音频"],
+    "en-US": ["Play Audio", "Allow playing package/blob/data audio inside the sandbox"],
+    "ja-JP": ["オーディオ再生", "サンドボックス内でパッケージ/blob/data オーディオの再生を許可"]
+  },
+  "media:remote": {
+    "level": "basic",
+    "zh-CN": ["远端图片与音视频", "只从安装时批准的域名加载远端图片/音视频"],
+    "en-US": ["Remote Images & Media", "Load remote images/audio/video only from the hosts approved at install"],
+    "ja-JP": ["リモート画像・メディア", "インストール時に承認したホストからのみリモート画像/音声/動画を読み込む"]
+  },
+  "component:theme": {
+    "level": "elevated",
+    "zh-CN": ["注册主题", "允许注册自定义主题样式"],
+    "en-US": ["Register Theme", "Allow registering custom theme styles"],
+    "ja-JP": ["テーマ登録", "カスタムテーマスタイルの登録を許可"]
+  },
+  "component:agent": {
+    "level": "privileged",
+    "zh-CN": ["注册 Agent", "允许注册 Agent 能力"],
+    "en-US": ["Register Agent", "Allow registering Agent capabilities"],
+    "ja-JP": ["Agent 登録", "Agent 能力の登録を許可"]
+  },
+  "shortcut:register": {
+    "level": "elevated",
+    "zh-CN": ["注册快捷键", "允许注册键盘快捷键"],
+    "en-US": ["Register Shortcut", "Allow registering keyboard shortcuts"],
+    "ja-JP": ["ショートカット登録", "キーボードショートカットの登録を許可"]
+  },
+  "event:publish": {
+    "level": "elevated",
+    "zh-CN": ["发布事件", "允许发布系统事件"],
+    "en-US": ["Publish Event", "Allow publishing system events"],
+    "ja-JP": ["イベント発行", "システムイベントの発行を許可"]
+  },
+  "event:subscribe": {
+    "level": "basic",
+    "zh-CN": ["订阅事件", "允许订阅系统事件"],
+    "en-US": ["Subscribe Event", "Allow subscribing to system events"],
+    "ja-JP": ["イベント購読", "システムイベントの購読を許可"]
+  },
+  "scheduler:register": {
+    "level": "elevated",
+    "zh-CN": ["注册定时任务", "允许注册和管理定时任务"],
+    "en-US": ["Register Scheduler", "Allow registering and managing scheduled tasks"],
+    "ja-JP": ["スケジューラ登録", "スケジュールタスクの登録と管理を許可"]
+  },
+  "speech:tts": {
+    "level": "elevated",
+    "zh-CN": ["文本转语音", "允许使用文本转语音服务"],
+    "en-US": ["Text-to-Speech", "Allow using text-to-speech service"],
+    "ja-JP": ["テキスト読み上げ", "テキスト読み上げサービスの使用を許可"]
+  },
+  "speech:asr": {
+    "level": "elevated",
+    "zh-CN": ["语音识别", "允许使用语音识别服务"],
+    "en-US": ["Speech Recognition", "Allow using speech recognition service"],
+    "ja-JP": ["音声認識", "音声認識サービスの使用を許可"]
+  },
+  "tappList:read": {
+    "level": "basic",
+    "zh-CN": ["读取 Tapp 列表", "允许读取已安装的 Tapp 列表"],
+    "en-US": ["Read Tapp List", "Allow reading the installed Tapp list"],
+    "ja-JP": ["Tapp リスト読取", "インストール済み Tapp リストの読取を許可"]
+  },
+  "tappList:manage": {
+    "level": "privileged",
+    "zh-CN": ["管理 Tapp 列表", "允许安装、更新或移除 Tapp"],
+    "en-US": ["Manage Tapp List", "Allow installing, updating, or removing Tapps"],
+    "ja-JP": ["Tapp リスト管理", "Tapp のインストール、更新、削除を許可"]
+  },
+  "phantasi:read": {
+    "level": "basic",
+    "zh-CN": ["读取订阅与笔记", "允许读取订阅与笔记的订阅源、文章与评论"],
+    "en-US": ["Read subscriptions and notes", "Allow reading feeds, articles, and comments for subscriptions and notes"],
+    "ja-JP": ["購読とノートの読取", "購読とノートのフィード、記事、コメントの読取を許可"]
+  },
+  "phantasi:write": {
+    "level": "basic",
+    "zh-CN": ["写入订阅与笔记", "允许修改当前用户的文章已读状态与收藏"],
+    "en-US": ["Write subscriptions and notes", "Allow changing read status and favorites for the current user"],
+    "ja-JP": ["購読とノートの書込", "自分の記事の既読状態とお気に入りの変更を許可"]
+  },
+  "phantasi:commentWrite": {
+    "level": "elevated",
+    "zh-CN": ["写订阅与笔记评论", "允许创建、编辑或删除订阅与笔记的评论与回复"],
+    "en-US": ["Write comments on subscriptions and notes", "Allow creating, editing, or deleting comments and replies on subscriptions and notes"],
+    "ja-JP": ["購読とノートのコメント書込", "購読とノートのコメントと返信の作成・編集・削除を許可"]
+  },
+  "phantasi:manage": {
+    "level": "privileged",
+    "zh-CN": ["管理订阅与笔记", "允许管理订阅与笔记的订阅源和高级设置"],
+    "en-US": ["Manage subscriptions and notes", "Allow managing sources and advanced settings for subscriptions and notes"],
+    "ja-JP": ["購読とノートの管理", "購読とノートのソースと詳細設定の管理を許可"]
+  },
+  "federation:read": {
+    "level": "basic",
+    "zh-CN": ["读取联邦数据", "允许读取联邦房间、频道和成员数据"],
+    "en-US": ["Read Federation Data", "Allow reading federation rooms, channels, and members"],
+    "ja-JP": ["Federation データ読取", "Federation のルーム、チャンネル、メンバーの読取を許可"]
+  },
+  "federation:post": {
+    "level": "elevated",
+    "zh-CN": ["发布联邦内容", "允许发布/取消发布内容、创建 Note、上传媒体及管理对外投递"],
+    "en-US": ["Post Federation Content", "Allow publishing/unpublishing content, creating Notes, uploading media, and managing outbound delivery"],
+    "ja-JP": ["Federation 投稿", "公開/非公開、Note 作成、メディアアップロード、送信キュー管理を許可"]
+  },
+  "federation:interact": {
+    "level": "basic",
+    "zh-CN": ["联邦互动", "允许关注/取关、点赞、收藏和转发"],
+    "en-US": ["Federation Interactions", "Allow follow/unfollow, like/unlike, bookmark/unbookmark, and announce/unannounce"],
+    "ja-JP": ["Federation 操作", "フォロー/解除、いいね、ブックマーク、announce を許可"]
+  },
+  "federation:channel": {
+    "level": "elevated",
+    "zh-CN": ["频道管理", "允许创建、接受、关闭、删除频道及频道 E2E 密钥协商"],
+    "en-US": ["Channel Management", "Allow creating, accepting, closing, deleting channels and channel E2E key setup"],
+    "ja-JP": ["チャンネル管理", "チャンネルの作成・受諾・閉鎖・削除と E2E 鍵設定を許可"]
+  },
+  "federation:room": {
+    "level": "elevated",
+    "zh-CN": ["房间管理", "允许创建/更新/删除房间、加入/邀请、成员治理、E2E 密钥、贴纸与置顶"],
+    "en-US": ["Room Management", "Allow create/update/delete rooms, join/invite, member governance, E2E keys, stickers and pins"],
+    "ja-JP": ["ルーム管理", "部屋の作成/更新/削除、参加・招待、メンバー管理、E2E 鍵、ステッカー、ピン留めを許可"]
+  },
+  "federation:ring": {
+    "level": "basic",
+    "zh-CN": ["Ring 管理", "允许 Ring 成员管理与 peer/同步操作"],
+    "en-US": ["Ring Management", "Allow Ring membership management and peer/sync operations"],
+    "ja-JP": ["Ring 管理", "Ring メンバー管理と peer/同期操作を許可"]
+  },
+  "federation:message": {
+    "level": "basic",
+    "zh-CN": ["联邦消息", "允许发送和接收联邦消息"],
+    "en-US": ["Federation Messaging", "Allow sending and receiving federation messages"],
+    "ja-JP": ["Federation メッセージ", "Federation メッセージの送受信を許可"]
+  },
+  "federation:trust": {
+    "level": "privileged",
+    "zh-CN": ["联邦信任", "允许管理联邦信任关系"],
+    "en-US": ["Federation Trust", "Allow managing federation trust relationships"],
+    "ja-JP": ["Federation 信頼管理", "Federation の信頼関係の管理を許可"]
+  },
+  "federation:files": {
+    "level": "basic",
+    "zh-CN": ["联邦文件", "允许访问联邦文件传输能力"],
+    "en-US": ["Federation Files", "Allow accessing federation file transfer capabilities"],
+    "ja-JP": ["Federation ファイル", "Federation ファイル転送機能へのアクセスを許可"]
+  },
+  "game:session": {
+    "level": "basic",
+    "zh-CN": ["游戏房间", "允许用联邦房间开局、加入和收发结构化游戏消息（仍需对应联邦权限）"],
+    "en-US": ["Game rooms", "Allow creating and joining federation game rooms and exchanging structured game messages (federation permissions still required)"],
+    "ja-JP": ["ゲームルーム", "Federation ルームでの対局作成・参加と構造化ゲームメッセージの送受信を許可（Federation 権限も必要）"]
+  }
+}

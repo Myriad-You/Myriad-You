@@ -5,14 +5,14 @@
  * - 用原生 <dialog>：焦点圈定、Esc、关闭后焦点回到按钮都由浏览器负责
  */
 
-import type { KeyboardEvent, PointerEvent } from 'react'
+import type { KeyboardEvent } from 'react'
 import type { RemoteGeneratorBundle } from '../../../services/remoteGenerator'
 import { LuBookOpen, LuWrench, LuX } from '@lib/icons'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { deploymentReference } from '../../../content/deployment'
 import { useI18n } from '../../../contexts/I18nContext'
 import { remoteGeneratorSource } from '../../../services/remoteGenerator'
-import { useSlidingIndicator } from '../hooks'
+import { useBackdropClose, useSlidingIndicator } from '../hooks'
 import { DeployGuide } from './DeployGuide'
 import { GeneratorFrame } from './GeneratorFrame'
 
@@ -41,7 +41,7 @@ export function DeployDialog({ view, onViewChange, onClose }: DeployDialogProps)
   // 部署器自己点了「关闭」就算用完，下次打开换一份新的
   const [session, setSession] = useState(0)
   const finished = useRef(false)
-  const pressedBackdrop = useRef(false)
+  const backdrop = useBackdropClose(onClose)
 
   if (view && view !== shown) setShown(view)
   if (view && !opened[view]) setOpened({ ...opened, [view]: true })
@@ -81,9 +81,6 @@ export function DeployDialog({ view, onViewChange, onClose }: DeployDialogProps)
     getItem(next)?.focus()
   }
 
-  // 按下和松开都在遮罩上才关：从窗口里拖选文字拖到外面不算
-  const isBackdrop = (event: { target: EventTarget }) => event.target === dialogRef.current
-
   const labels = { generator: t.site.configGenerator.title, guide: d.guideTitle }
 
   return (
@@ -92,12 +89,7 @@ export function DeployDialog({ view, onViewChange, onClose }: DeployDialogProps)
       className="lp-dialog"
       aria-label={d.title}
       onClose={onClose}
-      onPointerDown={(event: PointerEvent) => {
-        pressedBackdrop.current = isBackdrop(event)
-      }}
-      onClick={(event) => {
-        if (pressedBackdrop.current && isBackdrop(event)) onClose()
-      }}
+      {...backdrop}
     >
       <div className="lp-dialog__inner">
         <header className="lp-dialog__bar">

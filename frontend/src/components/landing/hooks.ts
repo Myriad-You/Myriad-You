@@ -1,4 +1,4 @@
-import type { RefCallback } from 'react'
+import type { MouseEvent, PointerEvent, RefCallback } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 /**
@@ -163,4 +163,21 @@ export function useCopy() {
   }, [])
 
   return { state, copy }
+}
+
+/**
+ * 点窗口外面的遮罩就关闭，把返回值摊到 <dialog> 上。
+ * 按下和松开都在遮罩上才算：从窗口里拖选文字拖到外面不关。
+ */
+export function useBackdropClose(onClose: () => void) {
+  const pressed = useRef(false)
+
+  return {
+    onPointerDown: (event: PointerEvent<HTMLDialogElement>) => {
+      pressed.current = event.target === event.currentTarget
+    },
+    onClick: (event: MouseEvent<HTMLDialogElement>) => {
+      if (pressed.current && event.target === event.currentTarget) onClose()
+    },
+  }
 }

@@ -1,3 +1,5 @@
+import type { GuideContent } from './guide'
+
 /** Installation facts checked against Myriad v0.9.0 and the Tapp generator. */
 export const deploymentReference = {
   verifiedAt: '2026-12-24',
@@ -33,25 +35,6 @@ export const deploymentCommands = {
   backup: 'bash scripts/extra/backup.sh backup',
 } as const
 
-export interface DeploymentGuideLink {
-  label: string
-  href: string
-}
-
-export interface DeploymentGuideSection {
-  id: string
-  title: string
-  paragraphs?: string[]
-  list?: string[]
-  commands?: { label: string; code: string }[]
-  note?: string
-  links?: DeploymentGuideLink[]
-}
-
-export interface DeploymentGuideContent {
+export interface DeploymentGuideContent extends GuideContent {
   openGenerator: string
-  contentsLabel: string
-  resourcesLabel: string
-  sections: DeploymentGuideSection[]
-  resources: DeploymentGuideLink[]
 }

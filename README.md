@@ -45,11 +45,16 @@ pnpm test:generator-runtime # 验证远端包加载与隔离边界
 - **文案**在 `frontend/src/i18n/site/`(`zh-CN` / `en-US` / `ja-JP`,类型见 `types.ts`);问候语、语言与外观开关、质感名称在 `frontend/src/i18n/` 各语言文件。
 - **页面组件**在 `frontend/src/components/landing/`,样式集中在同目录的 `landing.css`(类名统一 `lp-` 前缀，卡片一律用 `.glass` 表面令牌)。
 - **产品录屏**在 `frontend/public/showcase/`,由 `pnpm sync:showcase` 从主仓库 `docs/assets/readme` 的固定提交同步(三种语言 × 明暗，约 16MB),并为每段动图生成一张静帧，用于「减少动态效果」、最低动效档、暂停按钮和加载占位。主仓库重录后，修改 `scripts/sync-showcase.mjs` 里的 `MEDIA_REF` 再运行一次，检查生成的静帧。
+- **Tapp 商店的应用**由 `pnpm sync:tapps` 从 tapp-store 的固定提交同步：名单写进 `frontend/src/content/tapps.json`,图标和截图放在 `frontend/public/tapps/`。截图是商店自带的预览页，用本机的 Edge 或 Chrome 渲染；首页每次从里面随机挑几个。「打开 Tapp 商店」的窗口不用这份名单，直接读取商店的最新目录。商店更新后，修改 `scripts/sync-tapps.mjs` 里的 `STORE_REF` 再运行一次，检查生成的截图。
 - **样式**:`frontend/src/styles/` 里 `theme.css` 是主题色、明暗变量与卡片质感，`base.css` 是全站基础样式，`performance.css` 只管最低动效档。
 - **图片**:小图标和 logo 的原图在 `frontend/raw/`,改完运行 `pnpm optimize:icons` 生成到 `frontend/public/`；角色形象包在 `frontend/public/figure/`。
 
 安装教程正文在 `frontend/src/i18n/deployment/`,共享命令、官方链接与核对版本在 `frontend/src/content/deployment.ts`;部署板块的命令行与「教程核对版本」也读这一份。
 
 教程按 2026-12-24 的 [Myriad v0.9.0](https://github.com/Myriad-You/Myriad/releases/tag/v0.9.0) 与部署器 1.0.8 核对。后续更新时须同时检查主仓库的 `docker-compose.yml`、`scripts/extra/deploy.sh`、`docs/deployment/DATA_LAYOUT.md`、`SETUP_BOOTSTRAP.md`、`BACKUP.md`、`PORTS.md`、`docs/development/UPGRADE_NOTES.md`(最低可升级版本) 和部署器实际输出。主仓库个别旧说明可能滞后，尤其是目录挂载、worker、端口、修改环境变量后的重建和备份范围。
+
+Tapp 开发教程(应用板块的「阅读开发教程」)和安装教程共用 `frontend/src/components/landing/Guide.tsx`:三种语言的正文在 `frontend/src/i18n/tappGuide/`,命令、示例代码、文档链接与核对版本在 `frontend/src/content/tappGuide.ts`。窗口第一次打开时才加载。
+
+改动示例代码或升级 `@myriad-you/tapp-cli` 后，要照教程重做一遍:用 `myriad-tapp init` 新建项目，换上教程里的文件，`check` 与 `pack` 都要通过，再装进对应版本的 Myriad 里确认页面和小组件能用。
 
 独立运行时在 `frontend/src/services/remoteGenerator.ts`、`frontend/src/tapp-runtime/bootstrap.ts` 与 `frontend/src/components/landing/deploy/GeneratorFrame.tsx`。教程保留明确的核对版本；部署器版本与提交号则以打开时实际加载的远端包为准。上游新增宿主 API 或更改模块协议时，仍需更新这层运行时适配。

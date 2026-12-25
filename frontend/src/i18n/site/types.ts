@@ -6,6 +6,8 @@
  */
 
 import type { DeploymentGuideContent } from '../../content/deployment'
+import type { TAPP_GUIDE_TOPICS } from '../../content/landing'
+import type { StoreCategory } from '../../services/tappStore'
 
 export type ShowcaseId =
   | 'home'
@@ -28,6 +30,21 @@ export type PlatformId =
   | 'bangumi'
   | 'x'
   | 'xbox'
+
+/** 有截图、会随机展示的应用，与 scripts/sync-tapps.mjs 的 FEATURED 对应 */
+export type FeaturedAppId =
+  | 'cn.echootaku.railway-studio'
+  | 'com.myriad.doudizhu'
+  | 'com.myriad.music-player'
+  | 'cn.echootaku.days'
+  | 'cn.astelysin.signature-board'
+  | 'cn.echootaku.gomoku'
+  | 'cn.echootaku.footprint-earth'
+  | 'cn.echootaku.persona-stickers'
+  | 'cn.xciy.rsshub-radar'
+  | 'com.myriad.aro'
+  | 'com.myriad.quick-notes'
+  | 'io.github.xingjianya-86.linknav'
 
 /** 玩过的 / 看过听过的 / 常待的地方 */
 export type PlatformGroupId = 'played' | 'watched' | 'present'
@@ -77,6 +94,7 @@ export interface SiteTranslations {
     label: string
     showcase: string
     platforms: string
+    apps: string
     design: string
     deploy: string
     community: string
@@ -128,6 +146,59 @@ export interface SiteTranslations {
     groups: Record<PlatformGroupId, string>
   }
 
+  apps: SiteSectionHeading & {
+    items: Record<FeaturedAppId, string>
+    moreTitle: string
+    openStore: string
+    makeTitle: string
+    makeBody: string
+    openGuide: string
+    /** 开发教程窗口的标题 */
+    guideTitle: string
+    topics: Record<(typeof TAPP_GUIDE_TOPICS)[number], string>
+  }
+
+  /** 商店窗口：用词与 Myriad 里的商店一致 */
+  store: {
+    title: string
+    search: string
+    clearSearch: string
+    library: string
+    browse: string
+    discover: string
+    all: string
+    seeAll: string
+    refresh: string
+    categoryLabel: string
+    categories: Record<StoreCategory, string>
+    featured: string
+    featuredEyebrow: string
+    latest: string
+    /** {time} 是「3 天前」这样的相对时间 */
+    updatedAgo: string
+    sortLabel: string
+    sortByName: string
+    sortByDate: string
+    empty: string
+    back: string
+    official: string
+    homepage: string
+    repository: string
+    install: string
+    /** 官网里点「安装」时的提示 */
+    installHint: string
+    facts: Record<'languages' | 'author' | 'version' | 'size' | 'updated' | 'source' | 'license', string>
+    sourceName: string
+    noPreview: string
+    about: string
+    permissions: string
+    noPermissions: string
+    levels: Record<'privileged' | 'elevated' | 'basic', string>
+    info: string
+    loading: string
+    loadError: string
+  }
+
   design: SiteSectionHeading & {
     surfaceLabel: string
     surfaceHint: string
@@ -161,6 +232,8 @@ export interface SiteTranslations {
     /** 命令块里的注释行（以 # 开头） */
     cliComment: string
     copy: string
+    /** 教程里的代码块：有命令也有整个文件 */
+    copyBlock: string
     copied: string
     copyFailed: string
     /** {version} / {date} */

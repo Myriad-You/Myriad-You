@@ -13,6 +13,7 @@
     "build:check": "pnpm typecheck && pnpm build",
     "optimize:icons": "node scripts/optimize-icons.mjs",
     "sync:showcase": "node scripts/sync-showcase.mjs",
+    "sync:tapps": "node scripts/sync-tapps.mjs",
     "clean": "node --input-type=module -e \"import fs from 'node:fs'; for (const p of ['dist', '.astro']) fs.rmSync(p, { recursive: true, force: true })\"",
     "preview": "cross-env GIT_PAGER= astro preview",
     "format": "prettier --write .",
