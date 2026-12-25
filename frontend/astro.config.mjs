@@ -54,14 +54,35 @@ export default defineConfig({
         'sans-serif',
       ],
     },
-    // 花体站名（加载画面与页脚）
+    // 标题里的英文和数字；中日文引号等标点仍用正文字体
     {
-      provider: fontProviders.google(),
-      name: 'Qwitcher Grypen',
-      cssVariable: '--font-qwitcher-grypen',
-      weights: [700],
-      styles: ['normal'],
+      provider: fontProviders.local(),
+      name: 'Site Title',
+      cssVariable: '--font-title',
+      fallbacks: [],
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/title.woff2'],
+            // 只有一种粗细，写全范围免得浏览器再加粗
+            weight: '100 900',
+            style: 'normal',
+            unicodeRange: ['U+20-7E', 'U+2019'],
+          },
+        ],
+      },
+    },
+    // 手写站名（加载画面与页脚），只含 Myriad 几个字母
+    {
+      provider: fontProviders.local(),
+      name: 'Site Wordmark',
+      cssVariable: '--font-wordmark',
       fallbacks: ['cursive'],
+      options: {
+        variants: [
+          { src: ['./src/assets/fonts/wordmark.woff2'], weight: '100 900', style: 'normal' },
+        ],
+      },
     },
   ],
   trailingSlash: 'never',

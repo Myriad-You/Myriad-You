@@ -49,12 +49,10 @@ const noscriptLinks = [
     <!-- 安全策略 -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <!-- 字体全部自托管：正文，以及加载画面和页脚的花体站名 -->
+    <!-- 字体全部自托管：正文、标题，以及加载画面和页脚的手写站名 -->
     <Font cssVariable="--font-inter" preload />
-    <Font
-      cssVariable="--font-qwitcher-grypen"
-      preload={[{ weight: 700, style: 'normal' }]}
-    />
+    <Font cssVariable="--font-title" preload />
+    <Font cssVariable="--font-wordmark" preload />
 
     <!-- 关键CSS内联 - 优化FCP -->
     <style>

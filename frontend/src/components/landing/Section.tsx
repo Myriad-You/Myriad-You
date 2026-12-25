@@ -27,7 +27,7 @@ interface SectionHeadingProps {
   heading: SiteSectionHeading
 }
 
-/** 板块标题：标题在左、导语在右，底边对齐；花体字只留给首屏 */
+/** 板块标题：标题在左、导语在右，底边对齐 */
 export function SectionHeading({ id, heading }: SectionHeadingProps) {
   return (
     <Reveal className="lp-heading">

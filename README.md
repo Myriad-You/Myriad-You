@@ -2,7 +2,7 @@
 
 Myriad 的官方静态网站 —— 单页、纯静态、零后端依赖。
 
-`frontend/` 沿用 Myriad 主程序的设计语言(玻璃卡片、花体站名、明暗主题、分级动效)，做成一张滚动的落地页:
+`frontend/` 沿用 Myriad 主程序的设计语言(玻璃卡片、手写站名、明暗主题、分级动效)，做成一张滚动的落地页:
 
 - **首屏**:一句大标题，中间是用自家 2.5D 播放器(`@myriad-you/figure-player`)实时演的角色，身后是两排缓缓流过的小组件(内容是演示数据)。最低动效档、不支持 WebGL2 或载入失败时显示静帧。
 - 往下依次是:**产品巡览**(主仓库 README 的真实录屏，按语言与明暗切换)、**平台**、**界面**(现场切换全站卡片质感)、**更多能力**、**部署**(三步走、部署器与完整教程、命令行安装)、**社区**(社群入口与贡献者名单)与页尾(语言与外观开关在这里)。
@@ -47,6 +47,7 @@ pnpm test:generator-runtime # 验证远端包加载与隔离边界
 - **产品录屏**在 `frontend/public/showcase/`,由 `pnpm sync:showcase` 从主仓库 `docs/assets/readme` 的固定提交同步(三种语言 × 明暗，约 16MB),并为每段动图生成一张静帧，用于「减少动态效果」、最低动效档、暂停按钮和加载占位。主仓库重录后，修改 `scripts/sync-showcase.mjs` 里的 `MEDIA_REF` 再运行一次，检查生成的静帧。
 - **Tapp 商店的应用**由 `pnpm sync:tapps` 从 tapp-store 的固定提交同步：名单写进 `frontend/src/content/tapps.json`,图标和截图放在 `frontend/public/tapps/`。截图是商店自带的预览页，用本机的 Edge 或 Chrome 渲染；首页每次从里面随机挑几个。「打开 Tapp 商店」的窗口不用这份名单，直接读取商店的最新目录。商店更新后，修改 `scripts/sync-tapps.mjs` 里的 `STORE_REF` 再运行一次，检查生成的截图。
 - **样式**:`frontend/src/styles/` 里 `theme.css` 是主题色、明暗变量与卡片质感，`base.css` 是全站基础样式，`performance.css` 只管最低动效档。
+- **字体**:正文用 Inter。标题里的英文和数字、页尾与加载画面的站名用团队自己画的字体，网页版在 `frontend/src/assets/fonts/`;`wordmark.woff2` 只含 Myriad 这几个字母，改站名时要重新生成。
 - **图片**:小图标和 logo 的原图在 `frontend/raw/`,改完运行 `pnpm optimize:icons` 生成到 `frontend/public/`；角色形象包在 `frontend/public/figure/`。
 
 安装教程正文在 `frontend/src/i18n/deployment/`,共享命令、官方链接与核对版本在 `frontend/src/content/deployment.ts`;部署板块的命令行与「教程核对版本」也读这一份。

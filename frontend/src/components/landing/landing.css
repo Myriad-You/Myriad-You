@@ -92,6 +92,20 @@ html.dark .lp {
   }
 }
 
+/* 标题里的英文和数字用自己的标题字体，中日文照旧 */
+.lp-hero__title,
+.lp-heading__title,
+.lp-stage__title,
+.lp-more__title,
+.lp-caps__title,
+.lp-steps__num,
+.lp-steps__title,
+.lp-crew__title,
+.lp-guide__body > h2,
+.lp-footer__slogan {
+  font-family: var(--font-title), var(--font-inter), sans-serif;
+}
+
 /* 中日文只在标点处换行，不把词拆开；实在放不下时才允许断字 */
 .lp-heading__title {
   color: var(--lp-ink);
@@ -3600,7 +3614,7 @@ html.dark .lp-dock__tile--repo {
   outline-offset: 2px;
 }
 
-/* 花体站名淡淡地衬在她身后；尺寸都按版心宽度走 */
+/* 手写站名淡淡地衬在她身后；尺寸都按版心宽度走 */
 .lp-footer__stage {
   position: relative;
   container-type: inline-size;
@@ -3619,17 +3633,15 @@ html.dark .lp-dock__tile--repo {
   mask-image: linear-gradient(#000 66%, transparent 82%);
 }
 
-/* 行高按字形收紧，盒子上沿就是笔画上沿；底部留给 y 的尾巴。
-   d 的收笔伸出字宽之外，整体左移一点才是视觉居中 */
+/* 渐变只画到盒子边，上下都要留够笔画；往左挪一点，i 的圆点正好藏在她身后 */
 .lp-footer__stage p {
   position: relative;
-  left: -0.087em;
-  margin-top: -40.4cqi;
-  padding-bottom: 0.3em;
-  font-family: var(--font-qwitcher-grypen), cursive;
-  font-size: 35cqi;
-  font-weight: 700;
-  line-height: 0.532;
+  left: -0.1em;
+  margin-top: -40cqi;
+  padding-bottom: 0.18em;
+  font-family: var(--font-wordmark), cursive;
+  font-size: 27cqi;
+  line-height: 1;
   opacity: 0.42;
   text-align: center;
   white-space: nowrap;
@@ -3658,8 +3670,8 @@ html.dark .lp-footer__stage p {
   }
 
   .lp-footer__stage p {
-    margin-top: -25.3cqi;
-    font-size: 32cqi;
+    margin-top: -24.4cqi;
+    font-size: 22cqi;
   }
 }
 
