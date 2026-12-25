@@ -92,7 +92,7 @@ export const communityLinks = {
  */
 export const releaseFallback = {
   version: 'v0.9.0',
-  stars: 141,
+  stars: 143,
 } as const
 
 // ============================================================================
