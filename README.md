@@ -47,7 +47,7 @@ pnpm test:generator-runtime # 验证远端包加载与隔离边界
 - **产品录屏**在 `frontend/public/showcase/`,由 `pnpm sync:showcase` 从主仓库 `docs/assets/readme` 的固定提交同步(三种语言 × 明暗，约 16MB),并为每段动图生成一张静帧，用于「减少动态效果」、最低动效档、暂停按钮和加载占位。主仓库重录后，修改 `scripts/sync-showcase.mjs` 里的 `MEDIA_REF` 再运行一次，检查生成的静帧。
 - **Tapp 商店的应用**由 `pnpm sync:tapps` 从 tapp-store 的固定提交同步：名单写进 `frontend/src/content/tapps.json`,图标和截图放在 `frontend/public/tapps/`。截图是商店自带的预览页，用本机的 Edge 或 Chrome 渲染；首页每次从里面随机挑几个。「打开 Tapp 商店」的窗口不用这份名单，直接读取商店的最新目录。商店更新后，修改 `scripts/sync-tapps.mjs` 里的 `STORE_REF` 再运行一次，检查生成的截图。
 - **样式**:`frontend/src/styles/` 里 `theme.css` 是主题色、明暗变量与卡片质感，`base.css` 是全站基础样式，`performance.css` 只管最低动效档。
-- **字体**:正文用 Inter。标题里的英文和数字、页尾与加载画面的站名用团队自己画的字体，网页版在 `frontend/src/assets/fonts/`;`wordmark.woff2` 只含 Myriad 这几个字母，改站名时要重新生成。
+- **字体**:正文用 Inter。标题、页尾与加载画面的站名用团队自己的字体，网页版在 `frontend/src/assets/fonts/`，按 OFL 1.1 授权。中文、日文字体只含标题、按钮和导航用到的字，改这些文案后用 `pnpm test:title-font` 查缺字;`wordmark.woff2` 只含 Myriad 这几个字母，改站名时要重新生成。
 - **图片**:小图标和 logo 的原图在 `frontend/raw/`,改完运行 `pnpm optimize:icons` 生成到 `frontend/public/`；角色形象包在 `frontend/public/figure/`。
 
 安装教程正文在 `frontend/src/i18n/deployment/`,共享命令、官方链接与核对版本在 `frontend/src/content/deployment.ts`;部署板块的命令行与「教程核对版本」也读这一份。

@@ -92,7 +92,19 @@ html.dark .lp {
   }
 }
 
-/* 标题里的英文和数字用自己的标题字体，中日文照旧 */
+/* 标题用自己的字体，每种语言一份；只有一种粗细 */
+:root {
+  --lp-title: var(--font-title);
+}
+
+:root:lang(zh) {
+  --lp-title: var(--font-title-zh);
+}
+
+:root:lang(ja) {
+  --lp-title: var(--font-title-ja);
+}
+
 .lp-hero__title,
 .lp-heading__title,
 .lp-stage__title,
@@ -103,7 +115,27 @@ html.dark .lp {
 .lp-crew__title,
 .lp-guide__body > h2,
 .lp-footer__slogan {
-  font-family: var(--font-title), var(--font-inter), sans-serif;
+  font-family: var(--lp-title), var(--font-inter), sans-serif;
+}
+
+/* 中文、日文的按钮和导航也用它；英文留在 Inter，那里靠粗细分主次 */
+:root:is(:lang(zh), :lang(ja))
+  :is(
+    .lp-btn,
+    .lp-chip,
+    .lp-tab,
+    .lp-skip,
+    .lp-make__topic,
+    .lp-nav__links,
+    .lp-nav__stars,
+    .lp-menu,
+    .lp-guide__nav,
+    .lp-guide__picker select,
+    .lp-guide__pager,
+    .lp-footer__links,
+    .lp-prefs
+  ) {
+  font-family: var(--lp-title), var(--font-inter), sans-serif;
 }
 
 /* 中日文只在标点处换行，不把词拆开；实在放不下时才允许断字 */
@@ -1560,7 +1592,7 @@ html.dark .lp-widget__repo {
   }
 
   .lp-hero__inner {
-    --title: min(10.4vw, 17svh, 9rem);
+    --title: min(10.9vw, 17.8svh, 9.4rem);
     --top: calc(5.5rem + var(--title) * 1.06);
 
     /* 她一侧能放字的宽度：半个版心减去她的半身宽 */
@@ -2185,6 +2217,7 @@ html.dark .lp-app__shot {
 }
 
 .lp-more__title {
+  text-wrap: balance;
   color: var(--lp-ink);
   font-size: 1.125rem;
   font-weight: 700;
@@ -3598,6 +3631,8 @@ html.dark .lp-dock__tile--repo {
 
 .lp-footer__links a {
   display: inline-block;
+  text-wrap: balance;
+  word-break: auto-phrase;
   padding-block: 0.375rem;
   color: var(--lp-ink-2);
   font-size: 0.9375rem;

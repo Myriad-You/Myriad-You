@@ -51,7 +51,9 @@ const noscriptLinks = [
 
     <!-- 字体全部自托管：正文、标题，以及加载画面和页脚的手写站名 -->
     <Font cssVariable="--font-inter" preload />
-    <Font cssVariable="--font-title" preload />
+    <Font cssVariable="--font-title" />
+    <Font cssVariable="--font-title-zh" />
+    <Font cssVariable="--font-title-ja" />
     <Font cssVariable="--font-wordmark" preload />
 
     <!-- 关键CSS内联 - 优化FCP -->
@@ -123,6 +125,8 @@ const noscriptLinks = [
 
     <!-- 初始化主题 -->
     <script>
+      import { getDefaultLocale } from '../i18n'
+
       const html = document.documentElement
       const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -137,6 +141,18 @@ const noscriptLinks = [
           .querySelector('meta[name="theme-color"]')
           ?.setAttribute('content', getComputedStyle(html).getPropertyValue('--color-primary').trim())
       }
+
+      // 语言到了浏览器里才知道，所以标题字体不写 preload，在这里按语言提前下载；
+      // lang 也要先改好，否则会多下载一份默认语言的
+      html.lang = getDefaultLocale()
+      const titleFont = {
+        'zh-CN': '--font-title-zh',
+        'ja-JP': '--font-title-ja',
+        'en-US': '--font-title',
+      }[getDefaultLocale()]
+      document.fonts
+        .load(`1em ${getComputedStyle(html).getPropertyValue(titleFont)}`)
+        .catch(() => {})
 
       applyTheme()
       systemDark.addEventListener('change', applyTheme)

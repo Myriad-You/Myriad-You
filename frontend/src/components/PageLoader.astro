@@ -155,9 +155,13 @@
       if (ready) return
       ready = true
 
-      // 等两帧，确保 DOM 已更新
+      // 等两帧，确保 DOM 已更新；再等第一屏的字体，最多一秒，免得标题当面换字形
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
+        requestAnimationFrame(async () => {
+          await Promise.race([
+            document.fonts.ready,
+            new Promise((resolve) => setTimeout(resolve, 1000)),
+          ])
           const root = document.getElementById('app-root')
           if (root) {
             root.classList.add('app-ready')

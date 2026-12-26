@@ -54,7 +54,7 @@ export default defineConfig({
         'sans-serif',
       ],
     },
-    // 标题里的英文和数字；中日文引号等标点仍用正文字体
+    // 英文标题
     {
       provider: fontProviders.local(),
       name: 'Site Title',
@@ -69,6 +69,29 @@ export default defineConfig({
             style: 'normal',
             unicodeRange: ['U+20-7E', 'U+2019'],
           },
+        ],
+      },
+    },
+    // 中文、日文的标题、按钮和导航，只含用到的字；改了文案先跑 scripts/title-font.mjs
+    {
+      provider: fontProviders.local(),
+      name: 'Site Title SC',
+      cssVariable: '--font-title-zh',
+      fallbacks: [],
+      options: {
+        variants: [
+          { src: ['./src/assets/fonts/title-zh.woff2'], weight: '100 900', style: 'normal' },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Site Title JP',
+      cssVariable: '--font-title-ja',
+      fallbacks: [],
+      options: {
+        variants: [
+          { src: ['./src/assets/fonts/title-ja.woff2'], weight: '100 900', style: 'normal' },
         ],
       },
     },
