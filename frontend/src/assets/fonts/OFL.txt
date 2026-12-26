@@ -1,4 +1,4 @@
-title-zh.woff2 and title-ja.woff2:
+title-zh.woff2, title-zh-bold.woff2, title-ja.woff2 and title-ja-bold.woff2:
 Copyright 2026 Myriad-You.
 Hanzi and CJK punctuation are modified from Noto Sans SC and Noto Sans JP:
 Copyright 2014-2021 Adobe (http://www.adobe.com/),

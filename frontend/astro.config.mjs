@@ -72,7 +72,7 @@ export default defineConfig({
         ],
       },
     },
-    // 中文、日文的标题、按钮和导航，只含用到的字；改了文案先跑 scripts/title-font.mjs
+    // 中文、日文：标题用粗体，按钮和导航用常规体，各自只含用到的字；改了文案先跑 scripts/title-font.mjs
     {
       provider: fontProviders.local(),
       name: 'Site Title SC',
@@ -80,7 +80,8 @@ export default defineConfig({
       fallbacks: [],
       options: {
         variants: [
-          { src: ['./src/assets/fonts/title-zh.woff2'], weight: '100 900', style: 'normal' },
+          { src: ['./src/assets/fonts/title-zh.woff2'], weight: '100 600', style: 'normal' },
+          { src: ['./src/assets/fonts/title-zh-bold.woff2'], weight: '700 900', style: 'normal' },
         ],
       },
     },
@@ -91,7 +92,8 @@ export default defineConfig({
       fallbacks: [],
       options: {
         variants: [
-          { src: ['./src/assets/fonts/title-ja.woff2'], weight: '100 900', style: 'normal' },
+          { src: ['./src/assets/fonts/title-ja.woff2'], weight: '100 600', style: 'normal' },
+          { src: ['./src/assets/fonts/title-ja-bold.woff2'], weight: '700 900', style: 'normal' },
         ],
       },
     },

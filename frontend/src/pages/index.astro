@@ -150,9 +150,8 @@ const noscriptLinks = [
         'ja-JP': '--font-title-ja',
         'en-US': '--font-title',
       }[getDefaultLocale()]
-      document.fonts
-        .load(`1em ${getComputedStyle(html).getPropertyValue(titleFont)}`)
-        .catch(() => {})
+      const family = getComputedStyle(html).getPropertyValue(titleFont)
+      for (const weight of [600, 800]) document.fonts.load(`${weight} 1em ${family}`).catch(() => {})
 
       applyTheme()
       systemDark.addEventListener('change', applyTheme)
