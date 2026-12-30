@@ -10,7 +10,7 @@
  */
 import { jsonResponse, withEdgeCache } from '../lib/docker-hub'
 
-const REPO_API = 'https://api.github.com/repos/Myriad-You/Myriad'
+const REPO_API = 'https://api.github.com/repos/AnivataAI/Myriad'
 const HEADERS = {
   'accept': 'application/vnd.github+json',
   // GitHub API 要求带 User-Agent

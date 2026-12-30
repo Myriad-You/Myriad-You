@@ -47,7 +47,7 @@ import storeApps from './tapps.json'
 // 链接
 // ============================================================================
 
-const REPO_URL = 'https://github.com/Myriad-You/Myriad'
+const REPO_URL = 'https://github.com/AnivataAI/Myriad'
 
 export const projectLinks = {
   repo: REPO_URL,
@@ -57,7 +57,7 @@ export const projectLinks = {
   docs: `${REPO_URL}/blob/HEAD/docs/INDEX.md`,
   quickstart: `${REPO_URL}/blob/HEAD/docs/QUICKSTART.md`,
   license: `${REPO_URL}/blob/HEAD/LICENSE`,
-  tappStore: 'https://github.com/Myriad-You/tapp-store',
+  tappStore: 'https://github.com/AnivataAI/tapp-store',
 } as const
 
 /**

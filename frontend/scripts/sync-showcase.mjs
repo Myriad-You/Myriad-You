@@ -27,7 +27,7 @@ import sharp from 'sharp'
 
 /** Myriad v0.9.0 — pinned by commit so the media cannot drift under a moved tag. */
 const MEDIA_REF = '295a9e6dc3b36946d19e953540562f4f426c3e49'
-const BASE = `https://raw.githubusercontent.com/Myriad-You/Myriad/${MEDIA_REF}/docs/assets/readme`
+const BASE = `https://raw.githubusercontent.com/AnivataAI/Myriad/${MEDIA_REF}/docs/assets/readme`
 
 const FE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(FE, 'public', 'showcase')

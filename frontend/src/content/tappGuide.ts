@@ -11,9 +11,9 @@ export const tappGuideReference = {
   cliVersion: '0.2.1',
 } as const
 
-const tapp = 'https://github.com/Myriad-You/myriad-tapp'
+const tapp = 'https://github.com/AnivataAI/myriad-tapp'
 const docs = `${tapp}/blob/main/docs`
-const store = 'https://github.com/Myriad-You/tapp-store'
+const store = 'https://github.com/AnivataAI/tapp-store'
 
 export const tappLinks = {
   quickstart: `${docs}/QUICKSTART.md`,

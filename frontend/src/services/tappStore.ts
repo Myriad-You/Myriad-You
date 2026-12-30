@@ -8,8 +8,8 @@
 import type { Locale } from '../i18n'
 
 const HOSTS = [
-  'https://raw.githubusercontent.com/Myriad-You/tapp-store/main/',
-  'https://cdn.jsdelivr.net/gh/Myriad-You/tapp-store@main/',
+  'https://raw.githubusercontent.com/AnivataAI/tapp-store/main/',
+  'https://cdn.jsdelivr.net/gh/AnivataAI/tapp-store@main/',
 ]
 
 export const STORE_CATEGORIES = [

@@ -21,7 +21,7 @@ interface GithubMeta {
 const STORAGE_KEY = 'myriad-site:github-meta'
 const TTL_MS = 30 * 60 * 1000
 const TIMEOUT_MS = 6000
-const REPO_API = 'https://api.github.com/repos/Myriad-You/Myriad'
+const REPO_API = 'https://api.github.com/repos/AnivataAI/Myriad'
 
 const FALLBACK: GithubMeta = {
   version: releaseFallback.version,

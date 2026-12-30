@@ -1,6 +1,6 @@
 /**
  * Tapp store sync — builds the "apps" section's material from the official
- * store repository (Myriad-You/tapp-store): the app list, every icon, and a
+ * store repository (AnivataAI/tapp-store): the app list, every icon, and a
  * screenshot of each app in the pool the section draws from.
  *
  * Screenshots are the store's own previews: the static page each author ships
@@ -27,7 +27,7 @@ import sharp from 'sharp'
 
 /** Pinned by commit so the section only changes when someone re-runs this. */
 const STORE_REF = '41e6288588c683673e588cf095cbc352d54fdc9f'
-const BASE = `https://raw.githubusercontent.com/Myriad-You/tapp-store/${STORE_REF}`
+const BASE = `https://raw.githubusercontent.com/AnivataAI/tapp-store/${STORE_REF}`
 
 const FE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(FE, 'public', 'tapps')

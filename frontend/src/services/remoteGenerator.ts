@@ -1,5 +1,5 @@
 /** Fetch the official generator as one immutable GitHub snapshot. */
-const repository = 'Myriad-You/tapp-store'
+const repository = 'AnivataAI/tapp-store'
 const applicationId = 'com.myriad.config-generator'
 const packageRoot = `apps/${applicationId}/`
 const supportedPermissions = new Set([
