@@ -8,8 +8,8 @@ import { createGeneratorDocument } from '../src/tapp-runtime/bootstrap.ts'
 
 const revision = '1234567890abcdef1234567890abcdef12345678'
 const packageRoot = 'apps/com.myriad.config-generator/'
-const commitUrl = 'https://api.github.com/repos/Myriad-You/tapp-store/commits/main'
-const snapshotRoot = `https://raw.githubusercontent.com/Myriad-You/tapp-store/${revision}/`
+const commitUrl = 'https://api.github.com/repos/AnivataAI/tapp-store/commits/main'
+const snapshotRoot = `https://raw.githubusercontent.com/AnivataAI/tapp-store/${revision}/`
 
 function fixture() {
   const app = {
@@ -329,7 +329,7 @@ await test('srcdoc CSP denies ambient resources and permits only the public quer
     assert.equal(directives[name], "'none'", `${name} must remain disabled`)
   }
   assert.equal(directives['img-src'], 'data: blob:')
-  assert.equal(directives['connect-src'], 'https://api.github.com/repos/Myriad-You/Myriad/releases')
+  assert.equal(directives['connect-src'], 'https://api.github.com/repos/AnivataAI/Myriad/releases')
   assert.match(directives['script-src'], /^'nonce-[a-f0-9]{36}' 'unsafe-eval'$/)
   assert.ok(!content.includes('https://raw.githubusercontent.com'), 'Remote scripts may only arrive as the verified payload')
 })
@@ -372,7 +372,7 @@ await test('runtime rejects arbitrary fetches, repositories, tags, and extra que
   assert.equal(calls.length, 0)
   assert.equal(state.messages.filter(message => message.type === 'query').length, 0)
   await api('githubReleases')
-  assert.deepEqual(calls.map(call => call.url), ['https://api.github.com/repos/Myriad-You/Myriad/releases?per_page=20'])
+  assert.deepEqual(calls.map(call => call.url), ['https://api.github.com/repos/AnivataAI/Myriad/releases?per_page=20'])
   assert.ok(calls.every(call => call.options.method === 'GET' && call.options.credentials === 'omit' && call.options.redirect === 'error' && call.options.referrerPolicy === 'no-referrer'))
 })
 

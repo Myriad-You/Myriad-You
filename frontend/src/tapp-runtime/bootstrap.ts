@@ -147,7 +147,7 @@ function bootGenerator(payload: RuntimePayload): void {
     requests.add(controller)
     const timeout = window.setTimeout(() => controller.abort(), 12000)
     try {
-      const response = await nativeFetch('https://api.github.com/repos/Myriad-You/Myriad/releases?per_page=20', {
+      const response = await nativeFetch('https://api.github.com/repos/AnivataAI/Myriad/releases?per_page=20', {
         method: 'GET', mode: 'cors', credentials: 'omit', redirect: 'error', cache: 'no-store',
         referrerPolicy: 'no-referrer', signal: controller.signal,
         headers: { Accept: 'application/vnd.github+json' },
@@ -335,7 +335,7 @@ export function createGeneratorDocument(bundle: RemoteGeneratorBundle, locale: L
   const policy = [
     "default-src 'none'", "base-uri 'none'", "object-src 'none'", "frame-src 'none'", "form-action 'none'",
     `script-src 'nonce-${nonce}' 'unsafe-eval'`, "style-src 'unsafe-inline'", "img-src data: blob:",
-    'connect-src https://api.github.com/repos/Myriad-You/Myriad/releases',
+    'connect-src https://api.github.com/repos/AnivataAI/Myriad/releases',
     "font-src 'none'", "media-src 'none'", "worker-src 'none'",
   ].join('; ')
   const bootstrap = `(${bootGenerator.toString()})(${scriptJson({ bundle, locale, theme })});`
